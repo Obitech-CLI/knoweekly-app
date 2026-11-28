@@ -8,6 +8,7 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  z-index: 10;
 }
 
 .footer {
@@ -125,13 +126,23 @@ header > div > img {
 
 .countries {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  overflow: auto;
   gap: 1rem;
-  scrollbar-width: none;
-  max-width: fit-content;
   padding: 0.3rem;
-  margin-top: 0.5rem;
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  backdrop-filter: blur(20px);
+  padding: 7rem 1rem 0;
+}
+
+.selectCountries > button {
+  color: var(--bg-txt);
+  border: var(--border);
+  width: 95%;
+  font-size: 1rem;
+  margin: auto;
 }
 
 .countries > button > span.name {
@@ -144,12 +155,14 @@ header > div > img {
   box-shadow: var(--shadow);
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 0.5rem;
   background-color: transparent;
   width: fit-content;
   height: fit-content;
   border-radius: 3px 20px 20px 3px;
   color: var(--bg-txt);
+  width: 100%;
 }
 
 .countries > button > span:last-child {

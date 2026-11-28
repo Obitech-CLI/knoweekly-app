@@ -37,6 +37,7 @@ export default function Home() {
         <div>
           {Countries.map((c) => (
             <div key={c.id}>
+              <div>{c.flag}</div>
               <h4>{c.country}</h4>
             </div>
           ))}

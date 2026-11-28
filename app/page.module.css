@@ -131,14 +131,16 @@ main.home {
 }
 
 .preferred_countries > div > div {
-  box-shadow: var(--shadow);
-  height: 200px;
+  height: fit-content;
   min-width: 200px;
-  border-radius: 10px;
-  padding: 1rem;
+  text-transform: capitalize;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  box-shadow: var(--shadow);
 }
 
-.preferred_countries > div > div:hover {
-  height: 250px;
-  min-width: 250px;
+.preferred_countries > div > div > h4 {
+  border-radius: 10px;
 }
