@@ -16,7 +16,7 @@ export default function Home() {
       </div>
       <div className={styles.Hero}>
         <h1>
-          Stay Informed,<br></br>One Week at a Time
+          Stay Informed,<br></br>around the world<br></br>One Week at a Time
         </h1>
         <button type="button">Explore This Week</button>
         <Image alt="" src={hero} height={300} width={900} loading="eager" />

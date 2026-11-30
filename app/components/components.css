@@ -94,10 +94,6 @@ header > div > img {
   object-fit: contain;
   cursor: pointer;
   height: fit-content;
-  background-color: white;
-  border-radius: 10px;
-  padding: 0.5rem;
-  box-shadow: var(--shadow);
 }
 
 .feedback-modal {
