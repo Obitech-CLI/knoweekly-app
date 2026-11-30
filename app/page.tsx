@@ -10,7 +10,9 @@ export default function Home() {
   return (
     <main className={styles.home}>
       <div className={styles.countries}>
-        <SelectCountries pcountry="" />
+        <Suspense>
+          <SelectCountries pcountry="" />
+        </Suspense>
       </div>
       <div className={styles.Hero}>
         <h1>
