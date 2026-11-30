@@ -102,6 +102,20 @@ button {
   border-radius: 20px;
 }
 
+form.auth .remember-me {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: var(--border);
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+}
+
+.remember-me > span {
+  white-space: nowrap;
+  text-transform: capitalize;
+}
+
 form.update-form {
   position: fixed;
   inset: 0;

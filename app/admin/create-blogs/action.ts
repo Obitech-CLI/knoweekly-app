@@ -26,7 +26,7 @@ export const CreateBlog = async (prevData: any, formData: FormData) => {
       return { error: "no image uploaded", success: "" };
     }
 
-    if (admin.permission !== "alpha" || admin.permission !== country) {
+    if (admin.permission !== country && admin.permission !== "alpha") {
       return {
         error: `you are only authorised to create blog for ${admin.permission}`,
       };

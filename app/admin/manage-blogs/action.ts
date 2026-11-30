@@ -19,7 +19,7 @@ export const DeleteBlog = async (prevData: any, formData: FormData) => {
 
     if (admin.permission !== "alpha") {
       return {
-        error: `you are only authorised to create blog for ${admin.permission}`,
+        error: `you are not authorized to delete news`,
       };
     }
 
@@ -49,7 +49,7 @@ export const EditBlog = async (prevData: any, formData: FormData) => {
 
   const admin = await Admin();
   try {
-    if (admin.permission !== "alpha" || admin.permission !== country) {
+    if (admin.permission !== "alpha" && admin.permission !== country) {
       return {
         error: `you are only authorised to edit blog for ${admin.permission}`,
       };
