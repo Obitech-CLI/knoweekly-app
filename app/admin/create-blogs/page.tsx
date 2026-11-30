@@ -5,7 +5,7 @@ export default async function Page() {
   await Admin();
   return (
     <main>
-      <h1>create blog</h1>
+      <h1>create news</h1>
       <AddForm />
     </main>
   );

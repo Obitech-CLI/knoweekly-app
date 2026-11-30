@@ -17,7 +17,7 @@ export default async function Page({
   await Admin();
   return (
     <main>
-      <h1>manage blogs</h1>
+      <h1>manage news</h1>
       <Suspense
         fallback={
           <div className="loading">
