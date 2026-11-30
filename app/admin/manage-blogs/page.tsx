@@ -2,8 +2,9 @@ import { Suspense } from "react";
 import { Blogs } from "./Blogs";
 import "./modify.css";
 import { ClipLoader } from "react-spinners";
+import { Admin } from "@/app/lib/admin";
 
-export default function Page({
+export default async function Page({
   searchParams,
 }: {
   searchParams: Promise<{
@@ -13,6 +14,7 @@ export default function Page({
     page?: string;
   }>;
 }) {
+  await Admin();
   return (
     <main>
       <h1>manage blogs</h1>

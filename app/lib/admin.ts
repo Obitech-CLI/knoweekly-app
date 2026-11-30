@@ -20,7 +20,7 @@ export const Admin = async () => {
 
   const { data: admin, error: adminError } = await supabase
     .from("admin")
-    .select("username, role")
+    .select("username, role, permission, active")
     .eq("id", decoded.id)
     .single();
 
@@ -29,6 +29,10 @@ export const Admin = async () => {
   }
 
   if (admin.role !== "admin") {
+    redirect("/admin/login");
+  }
+
+  if (!admin.active) {
     redirect("/admin/login");
   }
 

@@ -3,16 +3,14 @@ import SelectCountries from "./components/Nav";
 import hero from "@/public/hero.jpg";
 import styles from "./page.module.css";
 import { Suspense } from "react";
-import { Calendar, Globe, Link2, Link2Off, Newspaper } from "lucide-react";
+import { Calendar, Globe, Link2, Newspaper } from "lucide-react";
 import { Countries } from "./components/Countries";
 
 export default function Home() {
   return (
     <main className={styles.home}>
       <div className={styles.countries}>
-        <Suspense>
-          <SelectCountries pcountry="" />
-        </Suspense>
+        <SelectCountries pcountry="" />
       </div>
       <div className={styles.Hero}>
         <h1>

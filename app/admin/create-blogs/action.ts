@@ -1,5 +1,6 @@
 "use server";
 
+import { Admin } from "@/app/lib/admin";
 import { supabase } from "@/app/lib/supabase/supabase";
 
 export const CreateBlog = async (prevData: any, formData: FormData) => {
@@ -14,6 +15,8 @@ export const CreateBlog = async (prevData: any, formData: FormData) => {
     .toLowerCase();
   const image = formData.get("image") as File;
 
+  const admin = await Admin();
+
   try {
     if (!country || !headline || !description || !sourceLink || !source) {
       return { error: "empty input detected", success: "" };
@@ -21,6 +24,12 @@ export const CreateBlog = async (prevData: any, formData: FormData) => {
 
     if (!image || image.size === 0) {
       return { error: "no image uploaded", success: "" };
+    }
+
+    if (admin.permission !== "alpha" || admin.permission !== country) {
+      return {
+        error: `you are only authorised to create blog for ${admin.permission}`,
+      };
     }
 
     const fileName = `${Date.now()}-${image.name}`;

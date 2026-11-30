@@ -4,11 +4,11 @@ import { supabase } from "@/app/lib/supabase/supabase";
 import jwt from "jsonwebtoken";
 import bcrypt from "bcryptjs";
 import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
 
 export const CreateAdmin = async (prevData: any, formData: FormData) => {
   const username = (formData.get("username") as string).trim().toLowerCase();
   const email = (formData.get("email") as string).trim().toLowerCase();
+  const country = (formData.get("country") as string).trim().toLowerCase();
   const password = (formData.get("password") as string).trim().toLowerCase();
 
   const cookieStore = await cookies();
@@ -17,6 +17,10 @@ export const CreateAdmin = async (prevData: any, formData: FormData) => {
   try {
     if (!username || !email || !password) {
       return { error: "empty input detected", success: "" };
+    }
+
+    if (!country) {
+      return { error: "no country selected", success: "" };
     }
 
     const { data, error } = await supabase
@@ -40,6 +44,7 @@ export const CreateAdmin = async (prevData: any, formData: FormData) => {
       .insert({
         username: username,
         email: email,
+        permission: country,
         password: hashedPassword,
       })
       .select("id")

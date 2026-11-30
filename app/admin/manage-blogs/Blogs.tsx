@@ -36,10 +36,8 @@ export async function Blogs({
   const res: Type = await getBlogs(country, search, selectedDate, page);
   return (
     <div className="blogs">
+      <SelectAdminCountries pcountry={country ? country : ""} />
       <Search />
-      <Suspense>
-        <SelectAdminCountries pcountry={country ? country : ""} />
-      </Suspense>
       <h2>{country}</h2>
       {res.blogs && (
         <>

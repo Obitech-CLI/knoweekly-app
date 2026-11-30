@@ -1,8 +1,8 @@
 "use client";
 
-import { useActionState, useEffect } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { LoginAdmin } from "./action";
-import { Lock, User2 } from "lucide-react";
+import { Eye, EyeClosed, Lock, User2 } from "lucide-react";
 import { useErrorModal, useSuccessModal } from "@/app/contexts/feedbackContext";
 import { useRouter } from "next/navigation";
 import { ClipLoader } from "react-spinners";
@@ -11,6 +11,7 @@ const initialState = { error: "", success: "" };
 
 export function LoginForm() {
   const [state, action, pending] = useActionState(LoginAdmin, initialState);
+  const [showPassword, setShowPassword] = useState(false);
 
   const { setSuccessMsg } = useSuccessModal();
   const { setErrorMsg } = useErrorModal();
@@ -36,10 +37,14 @@ export function LoginForm() {
       <label>
         <Lock />
         <input
-          type="password"
+          type={showPassword ? "text" : "password"}
           name="password"
           placeholder="enter password..."
         />
+
+        <span onClick={() => setShowPassword(!showPassword)}>
+          {showPassword ? <Eye /> : <EyeClosed />}
+        </span>
       </label>
       <button type="submit" disabled={pending}>
         {pending ? "logging..." : "login"}

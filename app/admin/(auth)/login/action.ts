@@ -4,7 +4,6 @@ import { supabase } from "@/app/lib/supabase/supabase";
 import bcrypt from "bcryptjs";
 import { cookies } from "next/headers";
 import jwt from "jsonwebtoken";
-import { redirect } from "next/navigation";
 
 export const LoginAdmin = async (prevData: any, formData: FormData) => {
   const username = (formData.get("username") as string).trim().toLowerCase();
@@ -30,6 +29,10 @@ export const LoginAdmin = async (prevData: any, formData: FormData) => {
           "something went wrong. check your internet connection and try again",
         success: "",
       };
+    }
+
+    if (!admin.active) {
+      return { error: "account not activated", success: "" };
     }
 
     const matchPassword = await bcrypt.compare(password, admin.password);

@@ -4,6 +4,22 @@
   gap: 1rem;
 }
 
+.blogs > .selectCountries {
+  padding: 0 1rem;
+}
+
+.blogs > .heading > div {
+  display: flex;
+  align-items: center;
+  margin: 1rem;
+  gap: 1rem;
+}
+
+.blogs > .heading > div > div {
+  height: 60px;
+  width: 90px;
+}
+
 .blog {
   display: flex;
   flex-direction: column;

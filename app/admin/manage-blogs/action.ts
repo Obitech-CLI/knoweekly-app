@@ -1,10 +1,13 @@
 "use server";
 
+import { Admin } from "@/app/lib/admin";
 import { supabase } from "@/app/lib/supabase/supabase";
 
 export const DeleteBlog = async (prevData: any, formData: FormData) => {
   const id = formData.get("id") as string;
   const confirm = (formData.get("confirm") as string).trim().toLowerCase();
+
+  const admin = await Admin();
   try {
     if (!id) {
       return { error: "invalid request", success: "" };
@@ -12,6 +15,12 @@ export const DeleteBlog = async (prevData: any, formData: FormData) => {
 
     if (!confirm) {
       return { error: "enter confirm phrase", success: "" };
+    }
+
+    if (admin.permission !== "alpha") {
+      return {
+        error: `you are only authorised to create blog for ${admin.permission}`,
+      };
     }
 
     if (confirm.toLowerCase().trim() !== "i want to delete") {
@@ -37,7 +46,14 @@ export const EditBlog = async (prevData: any, formData: FormData) => {
   const content = (formData.get("content") as string).trim().toLowerCase();
   const sourceUrl = (formData.get("source-url") as string).trim().toLowerCase();
   const image = formData.get("image") as File;
+
+  const admin = await Admin();
   try {
+    if (admin.permission !== "alpha" || admin.permission !== country) {
+      return {
+        error: `you are only authorised to edit blog for ${admin.permission}`,
+      };
+    }
     if (!image || image.size === 0) {
       const { error } = await supabase
         .from("blogs")

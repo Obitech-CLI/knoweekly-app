@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Countries } from "./Countries";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, X } from "lucide-react";
 
 export default function SelectCountries({ pcountry }: { pcountry: string }) {
   const [selectedCountry, setCountry] = useState("");
@@ -27,6 +27,14 @@ export default function SelectCountries({ pcountry }: { pcountry: string }) {
     }
     setShowCountries(false);
   };
+
+  useEffect(() => {
+    document.body.style.overflow = showCountries ? "hidden" : "";
+
+    return () => {
+      document.body.style.overflow = "auto";
+    };
+  }, [showCountries]);
   return (
     <div className="selectCountries">
       <button
@@ -39,6 +47,14 @@ export default function SelectCountries({ pcountry }: { pcountry: string }) {
       </button>
       {showCountries && (
         <div className="countries" style={{ margin: "0 0.5rem" }}>
+          <button
+            type="button"
+            onClick={() => setShowCountries(false)}
+            style={{ backgroundColor: "transparent" }}
+          >
+            <X />
+            cancel
+          </button>
           {Countries.length ? (
             <>
               {Countries.map((country) => (

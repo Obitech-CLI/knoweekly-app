@@ -21,10 +21,10 @@ export function Header() {
   return (
     <header>
       <div>
-        {/*{pathname === "/news-discoveries" && (
+        {pathname === "/news-discoveries" && (
           <>
             <button type="button" onClick={() => router.back()}>
-              <ChevronLeft />
+              <ChevronLeft size={35} />
             </button>
           </>
         )}
@@ -37,24 +37,24 @@ export function Header() {
         pathname === "/terms-service" ? (
           <>
             <button type="button" onClick={() => router.back()}>
-              <ChevronLeft />
+              <ChevronLeft size={35} />
             </button>
           </>
         ) : null}
         {pathname === "/admin/create-blogs" && (
           <>
             <button type="button" onClick={() => router.back()}>
-              <ChevronLeft />
+              <ChevronLeft size={35} />
             </button>
           </>
         )}
         {pathname === "/admin/manage-blogs" && (
           <>
             <button type="button" onClick={() => router.back()}>
-              <ChevronLeft />
+              <ChevronLeft size={35} />
             </button>
           </>
-        )} */}
+        )}
 
         <Image alt="" src={Logo} height={100} width={180} onClick={goHome} />
       </div>
