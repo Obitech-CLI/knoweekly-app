@@ -137,14 +137,12 @@ header > div > img {
 }
 
 .selectCountries > button {
-  color: var(--bg-txt);
-  box-shadow: var(--shadow);
+  color: whitesmoke;
   font-size: 1rem;
   margin: auto;
   width: 100%;
-  border-radius: 10px;
+  border-radius: 5px;
   display: flex;
-  align-items: center;
 }
 
 .countries > button > span.name {

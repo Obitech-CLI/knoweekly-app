@@ -28,10 +28,7 @@ export function LoginForm() {
   useEffect(() => {
     if (state.success) {
       setSuccessMsg(state.success);
-      setFormData({
-        username: "",
-        password: "",
-      });
+
       if (remember) {
         localStorage.setItem("remember-knoweekly", JSON.stringify(formData));
       } else {

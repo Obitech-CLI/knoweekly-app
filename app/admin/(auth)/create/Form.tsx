@@ -61,7 +61,13 @@ export function CreateForm() {
         <button
           type="button"
           onClick={() => setShowCountries(true)}
-          style={{ backgroundColor: "transparent", borderRadius: "20px" }}
+          style={{
+            backgroundColor: "transparent",
+            borderRadius: "20px",
+            color: "var(--bg-txt)",
+            border: "var(--border)",
+            justifyContent: "space-between",
+          }}
         >
           {selectedCountry ? selectedCountry : "select country"}
           <ChevronDown />

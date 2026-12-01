@@ -40,7 +40,7 @@ export default function SelectCountries({ pcountry }: { pcountry: string }) {
       <button
         type="button"
         onClick={() => setShowCountries(true)}
-        style={{ backgroundColor: "transparent" }}
+        style={{ backgroundColor: "#00539c" }}
       >
         {pcountry ? pcountry : "choose your country"}
         <ChevronDown></ChevronDown>
