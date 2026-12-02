@@ -37,7 +37,6 @@ export default async function Page({
           )}
         </div>
       ))}
-
       <SelectCountries pcountry={country ? country : ""} />
       <Search />
 

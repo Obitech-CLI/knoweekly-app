@@ -40,7 +40,7 @@ export default function SelectAdminCountries({
       <button
         type="button"
         onClick={() => setShowCountries(true)}
-        style={{ backgroundColor: "transparent" }}
+        style={{ backgroundColor: "#00539c", color: "white" }}
       >
         {pcountry ? pcountry : "choose your country"}
         <ChevronDown></ChevronDown>

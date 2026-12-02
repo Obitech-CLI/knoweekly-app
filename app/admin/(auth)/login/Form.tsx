@@ -30,9 +30,9 @@ export function LoginForm() {
       setSuccessMsg(state.success);
 
       if (remember) {
-        localStorage.setItem("remember-knoweekly", JSON.stringify(formData));
+        localStorage.setItem("rememberKnoweekly", JSON.stringify(formData));
       } else {
-        localStorage.removeItem("remember-knoweekly");
+        localStorage.removeItem("rememberKnoweekly");
       }
       router.replace("/admin/dashboard");
     }
@@ -42,7 +42,7 @@ export function LoginForm() {
   }, [state]);
 
   useEffect(() => {
-    const stored = localStorage.getItem("remember-knoweekly");
+    const stored = localStorage.getItem("rememberKnoweekly");
 
     if (stored) {
       const res = JSON.parse(stored);
@@ -53,6 +53,10 @@ export function LoginForm() {
       setRemember(true);
     }
   }, []);
+
+  const handleFormChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  };
   return (
     <form action={action} className="auth">
       <h3>welcome back</h3>
@@ -62,7 +66,8 @@ export function LoginForm() {
           type="text"
           name="username"
           defaultValue={formData.username}
-          placeholder="enter username.."
+          placeholder="enter username..."
+          onChange={handleFormChange}
         />
       </label>
       <label>
@@ -72,6 +77,7 @@ export function LoginForm() {
           name="password"
           defaultValue={formData.password}
           placeholder="enter password..."
+          onChange={handleFormChange}
         />
 
         <span onClick={() => setShowPassword(!showPassword)}>
