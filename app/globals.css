@@ -113,6 +113,10 @@ button {
   border-radius: 20px;
 }
 
+a:hover {
+  border: none;
+}
+
 form.auth .remember-me {
   display: flex;
   align-items: center;
