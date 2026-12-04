@@ -15,9 +15,15 @@
   gap: 1rem;
 }
 
+.blogs > .heading {
+  border: var(--border);
+  margin: 0 0.5rem;
+  border-radius: 20px;
+}
+
 .blogs > .heading > div > div {
-  height: 60px;
-  width: 90px;
+  height: 45px;
+  width: 70px;
 }
 
 .blog {

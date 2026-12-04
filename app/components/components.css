@@ -1,14 +1,19 @@
 header {
-  width: 100%;
+  width: 95%;
   position: fixed;
   top: 0;
-  background-color: var(--header);
+  border: 2px solid #00539c;
   z-index: 5;
   padding: 1rem 0.8rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   z-index: 10;
+  margin: 0.8rem 0;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 30px;
+  background-color: var(--header);
 }
 
 .footer {
@@ -137,12 +142,14 @@ header > div > img {
 }
 
 .selectCountries > button {
-  color: whitesmoke;
+  color: white;
   font-size: 1rem;
   margin: auto;
   width: 100%;
-  border-radius: 5px;
+  border-radius: 50px;
   display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .countries > button > span.name {

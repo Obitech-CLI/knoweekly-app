@@ -7,6 +7,7 @@ export default function LoadingSkeleton() {
   const [skeletons] = useState([1, 2, 3, 4, 5, 6, 7, 8]);
   return (
     <div className={styles.skeletons}>
+      <div className={styles.country}></div>
       {skeletons.map((index) => (
         <div key={index} className={styles.skeleton}>
           <div className={styles.date}></div>

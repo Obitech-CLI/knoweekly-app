@@ -4,6 +4,7 @@ import { Search } from "./Search";
 import { Pagination } from "./Pagination";
 import SelectCountries from "../components/Nav";
 import { RetryButton } from "../components/Retry";
+import { Countries } from "../components/Countries";
 
 export type blogType = {
   id: number;
@@ -36,6 +37,23 @@ export async function Blogs({
 
   return (
     <div className="blogs">
+      {Countries.map((c) => (
+        <div
+          key={c.id}
+          style={{
+            order: c.country === country ? "-1" : "",
+            display: c.country === country ? "flex" : "none",
+          }}
+          className="heading"
+        >
+          {c.country === country && (
+            <div>
+              <div>{c.country === country && c.flag}</div>
+              <h1>{c.country === country && c.country}</h1>
+            </div>
+          )}
+        </div>
+      ))}
       {res.blogs && (
         <>
           {res.blogs.length > 0 && (

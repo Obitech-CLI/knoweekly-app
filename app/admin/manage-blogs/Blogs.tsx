@@ -1,9 +1,7 @@
 import { getBlogs } from "@/app/lib/blogs";
 import { ManageBlog } from "./ManageBlog";
 import { Search } from "./Search";
-import SelectAdminCountries from "./Countries";
 import { Pagination } from "./Pagination";
-import { Suspense } from "react";
 import { RetryButton } from "@/app/components/Retry";
 
 export type blogType = {
@@ -36,7 +34,6 @@ export async function Blogs({
   const res: Type = await getBlogs(country, search, selectedDate, page);
   return (
     <div className="blogs">
-      <SelectAdminCountries pcountry={country ? country : ""} />
       <Search />
       <h2>{country}</h2>
       {res.blogs && (

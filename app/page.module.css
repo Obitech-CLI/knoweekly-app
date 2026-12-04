@@ -25,16 +25,15 @@ main.home {
 }
 
 .home > .countries > div {
-  padding: 0.2rem;
   box-shadow: none;
   border-radius: 0;
+  padding: 0.2rem;
 }
 
 .home > .countries {
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
-  margin: 1rem 0.5rem 0rem;
+  margin: 0.8rem 0.5rem 0;
 }
 
 .home > .countries > div button {

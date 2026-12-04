@@ -3,6 +3,7 @@ import { Blogs } from "./Blogs";
 import "./modify.css";
 import { ClipLoader } from "react-spinners";
 import { Admin } from "@/app/lib/admin";
+import SelectAdminCountries from "./Countries";
 
 export default async function Page({
   searchParams,
@@ -15,9 +16,11 @@ export default async function Page({
   }>;
 }) {
   await Admin();
+  const { country } = await searchParams;
   return (
     <main>
-      <h1>manage news</h1>
+      <SelectAdminCountries pcountry={country ? country : ""} />
+      <h1 style={{ marginTop: "0" }}>manage news</h1>
       <Suspense
         fallback={
           <div className="loading">
