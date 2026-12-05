@@ -4,6 +4,7 @@ import { Admin } from "@/app/lib/admin";
 import { supabase } from "@/app/lib/supabase/supabase";
 
 export const CreateBlog = async (prevData: any, formData: FormData) => {
+  const date = (formData.get("data") as string).trim();
   const country = (formData.get("country") as string).trim().toLowerCase();
   const headline = (formData.get("headline") as string).trim().toLowerCase();
   const description = (formData.get("description") as string)
@@ -16,6 +17,17 @@ export const CreateBlog = async (prevData: any, formData: FormData) => {
   const image = formData.get("image") as File;
 
   const admin = await Admin();
+
+  const now = new Date();
+
+  const selectedDate = new Date(date);
+
+  selectedDate.setHours(
+    now.getHours(),
+    now.getMinutes(),
+    now.getSeconds(),
+    now.getMilliseconds(),
+  );
 
   try {
     if (!country || !headline || !description || !sourceLink || !source) {
@@ -55,6 +67,7 @@ export const CreateBlog = async (prevData: any, formData: FormData) => {
       source: source,
       source_link: sourceLink,
       image: fileUrl.publicUrl,
+      created_at: selectedDate.toISOString(),
     });
 
     if (insertError) {

@@ -1,6 +1,6 @@
 export default function Page() {
   return (
-    <main>
+    <main className="info">
       <h1>Privacy Policy</h1>
 
       <p>

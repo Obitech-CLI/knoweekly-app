@@ -1,6 +1,6 @@
 export default function Page() {
   return (
-    <main>
+    <main className="info">
       <h1>Contact Us</h1>
 
       <h2>We'd love to hear from you.</h2>

@@ -36,13 +36,22 @@ export const getBlogs = async (
 
     if (error) {
       return {
-        error:
-          "failed to fetch blogs. check your internet connection and try again",
+        error: `failed to fetch ${country} news discoveries. check your internet connection and try again`,
       };
     }
 
     if (data.length === 0) {
-      return { error: "no blog found" };
+      return {
+        error: `no blog found
+        on 
+        ${new Date(date).toLocaleDateString("en-US", {
+          year: "numeric",
+          month: "short",
+          day: "numeric",
+        })} 
+        for 
+        ${country}`,
+      };
     }
 
     return { blogs: data };

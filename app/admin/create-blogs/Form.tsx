@@ -20,6 +20,26 @@ export function AddForm() {
   const { setSuccessMsg } = useSuccessModal();
   const { setErrorMsg } = useErrorModal();
 
+  const getLocalDate = (date: Date) => {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+  };
+
+  const today = new Date();
+  const maxDate = getLocalDate(today);
+
+  const minDate = new Date(today);
+  minDate.setDate(minDate.getDate() - 7);
+
+  const min = getLocalDate(minDate);
+
+  const selectedDate = maxDate;
+
+  const [date, setDate] = useState(selectedDate);
+
   useEffect(() => {
     if (state.success) {
       setSuccessMsg(state.success);
@@ -31,6 +51,23 @@ export function AddForm() {
   }, [state]);
   return (
     <form action={action} className="create">
+      <label>
+        <input
+          type="date"
+          value={date}
+          min={min}
+          max={maxDate}
+          onChange={(e) => {
+            const newDate = e.target.value;
+
+            if (newDate < min || newDate > maxDate) {
+              return;
+            }
+
+            setDate(newDate);
+          }}
+        />
+      </label>
       <label className="select">
         <input type="hidden" name="country" defaultValue={selectedCountry} />
         <button type="button" onClick={() => setShowCountries(!showCountries)}>
