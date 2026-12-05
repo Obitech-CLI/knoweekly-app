@@ -4,7 +4,7 @@ import { Admin } from "@/app/lib/admin";
 import { supabase } from "@/app/lib/supabase/supabase";
 
 export const CreateBlog = async (prevData: any, formData: FormData) => {
-  const date = (formData.get("data") as string).trim();
+  const date = (formData.get("date") as string).trim();
   const country = (formData.get("country") as string).trim().toLowerCase();
   const headline = (formData.get("headline") as string).trim().toLowerCase();
   const description = (formData.get("description") as string)
