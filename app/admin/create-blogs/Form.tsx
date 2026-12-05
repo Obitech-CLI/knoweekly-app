@@ -54,6 +54,7 @@ export function AddForm() {
       <label>
         <input
           type="date"
+          name="date"
           value={date}
           min={min}
           max={maxDate}
