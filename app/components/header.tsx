@@ -11,7 +11,11 @@ export function Header() {
   const pathname = usePathname();
 
   const goHome = () => {
-    if (pathname.startsWith("/admin")) {
+    if (
+      pathname === "/admin/manage-blogs" ||
+      pathname === "/admin/create-blogs" ||
+      pathname === "/admin/dashboard"
+    ) {
       router.replace("/admin/dashboard");
     } else {
       router.replace("/");

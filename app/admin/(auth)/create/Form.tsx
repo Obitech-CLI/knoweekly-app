@@ -65,7 +65,6 @@ export function CreateForm() {
             backgroundColor: "transparent",
             borderRadius: "20px",
             color: "var(--bg-txt)",
-            border: "var(--border)",
             justifyContent: "space-between",
           }}
         >

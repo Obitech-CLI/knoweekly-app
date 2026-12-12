@@ -18,7 +18,6 @@ export default function SelectCountries({ pcountry }: { pcountry: string }) {
     const params = new URLSearchParams(searchParams.toString());
     if (country) {
       params.set("country", country);
-      params.set("page", "1");
     }
     if (pathname === "/") {
       router.push(`/news-discoveries?${params}`);
@@ -27,6 +26,16 @@ export default function SelectCountries({ pcountry }: { pcountry: string }) {
     }
     setShowCountries(false);
   };
+
+  const openCountries = () => {
+    if (pathname !== "/news-discoveries") return;
+    setShowCountries(true);
+  };
+
+  useEffect(() => {
+    if (pcountry) return;
+    openCountries();
+  }, [pcountry]);
 
   useEffect(() => {
     document.body.style.overflow = showCountries ? "hidden" : "";
@@ -46,39 +55,46 @@ export default function SelectCountries({ pcountry }: { pcountry: string }) {
         <ChevronDown></ChevronDown>
       </button>
       {showCountries && (
-        <div className="countries" style={{ margin: "0 0.5rem" }}>
-          <button
-            type="button"
-            onClick={() => setShowCountries(false)}
-            style={{ backgroundColor: "transparent" }}
-          >
-            <X />
-            cancel
-          </button>
-          {Countries.length ? (
-            <>
-              {Countries.map((country) => (
-                <button
-                  type="button"
-                  key={country.id}
-                  onClick={() => {
-                    handleSelect(country.country);
-                    setCountry(country.country);
-                  }}
-                  className={pcountry === country.country ? "active" : ""}
-                >
-                  <span className={pcountry === country.country ? "flag" : ""}>
-                    {country.flag}
-                  </span>
-                  <span className={pcountry === country.country ? "name" : ""}>
-                    {country.country}
-                  </span>
-                </button>
-              ))}
-            </>
-          ) : (
-            <p className="error">no countries</p>
-          )}
+        <div className="countries">
+          <div>
+            <h2>choose country</h2>
+            <button
+              type="button"
+              onClick={() => setShowCountries(false)}
+              style={{ backgroundColor: "transparent" }}
+            >
+              <X />
+              cancel
+            </button>
+            {Countries.length ? (
+              <>
+                {Countries.map((country) => (
+                  <button
+                    type="button"
+                    key={country.id}
+                    onClick={() => {
+                      handleSelect(country.country);
+                      setCountry(country.country);
+                    }}
+                    className={pcountry === country.country ? "active" : ""}
+                  >
+                    <span
+                      className={pcountry === country.country ? "flag" : ""}
+                    >
+                      {country.flag}
+                    </span>
+                    <span
+                      className={pcountry === country.country ? "name" : ""}
+                    >
+                      {country.country}
+                    </span>
+                  </button>
+                ))}
+              </>
+            ) : (
+              <p className="error">no countries</p>
+            )}
+          </div>
         </div>
       )}
     </div>

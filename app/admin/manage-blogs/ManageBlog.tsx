@@ -4,7 +4,7 @@ import { useActionState, useEffect, useState } from "react";
 import { DeleteButton } from "./Delete";
 import { EditBlog } from "./action";
 import Image from "next/image";
-import { Delete, Edit2, Link2, X } from "lucide-react";
+import { Edit, Link2, Trash2, X } from "lucide-react";
 import { useErrorModal, useSuccessModal } from "@/app/contexts/feedbackContext";
 import { useRouter } from "next/navigation";
 import { blogType } from "./Blogs";
@@ -33,6 +33,7 @@ export function ManageBlog({ blog }: Props) {
   useEffect(() => {
     if (state.success) {
       setSuccessMsg(state.success);
+      setEditing(false);
       router.refresh();
     }
     if (state.error) {
@@ -48,12 +49,29 @@ export function ManageBlog({ blog }: Props) {
     };
   }, [editing, deleting]);
 
+  const date = new Date(blog.created_at).toLocaleDateString();
+
+  const description = blog.description;
+  const paragraphs = description
+    .split(".")
+    .map((i) => i.trim())
+    .filter(Boolean);
+
   return (
     <>
       <article>
+        <span>
+          {new Date(blog.created_at).toLocaleDateString("en-CA", {
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+          })}
+        </span>
         <h2>{blog.headline}</h2>
         <Image alt="" src={blog.image} height={200} width={300} />
-        <h3>{blog.description}</h3>
+        {paragraphs.map((it, i) => (
+          <h3 key={i}>{it}</h3>
+        ))}
         <p>
           <strong>source: </strong>
           {blog.source}
@@ -61,12 +79,21 @@ export function ManageBlog({ blog }: Props) {
         <Link href={blog.source_link}>
           read full story <Link2 />
         </Link>
-        <div>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "0.5rem",
+            margin: "0.5rem",
+          }}
+        >
           <button type="button" onClick={() => setEditing(true)}>
-            <Edit2 color="blue" />
+            <Edit color="navy" />
+            edit
           </button>
           <button type="button" onClick={() => setDeleting(true)}>
-            <Delete color="red" />
+            <Trash2 color="red" />
+            delete
           </button>
         </div>
       </article>
@@ -77,6 +104,7 @@ export function ManageBlog({ blog }: Props) {
           </button>
           <h3>update blog</h3>
           <input type="hidden" name="id" defaultValue={blog.id} />
+          <input type="hidden" name="date" defaultValue={date} />
           <input type="hidden" name="country" defaultValue={blog.country} />
           <label>
             title

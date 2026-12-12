@@ -1,7 +1,7 @@
 .feedback_modal {
   position: fixed;
   inset: 0;
-  backdrop-filter: blur(15px);
+  backdrop-filter: blur(5px);
   z-index: 2;
   display: flex;
   align-items: center;
@@ -19,9 +19,16 @@
   border-radius: 10px;
   color: var(--bg-txt);
   border: var(--border);
+  background-color: var(--header);
 }
 
 .feedback_modal > div p {
   text-align: center;
   text-transform: capitalize;
+}
+
+@media screen and (min-width: 550px) {
+  .feedback_modal > div {
+    max-width: 500px;
+  }
 }

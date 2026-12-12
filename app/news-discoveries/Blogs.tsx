@@ -1,10 +1,10 @@
 import { getBlogs } from "@/app/lib/blogs";
 import { Blog } from "./Blog";
-import { Search } from "./Search";
-import { Pagination } from "./Pagination";
-import SelectCountries from "../components/Nav";
+import "./blogs.css";
 import { RetryButton } from "../components/Retry";
 import { Countries } from "../components/Countries";
+import { ClipLoader } from "react-spinners";
+import { Search } from "./Search";
 
 export type blogType = {
   id: number;
@@ -20,6 +20,7 @@ export type blogType = {
 type Type = {
   blogs?: blogType[];
   error?: string;
+  today?: boolean;
 };
 
 export async function Blogs({
@@ -29,14 +30,14 @@ export async function Blogs({
     country?: string;
     search?: string;
     selectedDate?: string;
-    page?: string;
   }>;
 }) {
-  const { country, search, selectedDate, page } = await searchParams;
-  const res: Type = await getBlogs(country, search, selectedDate, page);
+  const { country, search, selectedDate } = await searchParams;
+  const res: Type = await getBlogs(country, search, selectedDate);
 
   return (
     <div className="blogs">
+      <Search />
       {Countries.map((c) => (
         <div
           key={c.id}
@@ -54,8 +55,27 @@ export async function Blogs({
           )}
         </div>
       ))}
+      {!res.today && country ? (
+        <div className="today">
+          <div>
+            <h2>Today's news discoveries are being prepared</h2>
+
+            <ClipLoader color="var(--bg-txt)" />
+            <p>preparing news...</p>
+          </div>
+          <h3>
+            Explore the latest published stories while we prepare todays
+            discoveries
+          </h3>
+        </div>
+      ) : null}
       {res.blogs && (
         <>
+          {search && res.blogs.length ? (
+            <h3 className="match">
+              Found {res.blogs.length} match for search "{search}"
+            </h3>
+          ) : null}
           {res.blogs.length > 0 && (
             <div className="blog">
               {res.blogs.map((blog) => (
@@ -72,8 +92,6 @@ export async function Blogs({
           <RetryButton />
         </div>
       )}
-
-      <Pagination />
     </div>
   );
 }

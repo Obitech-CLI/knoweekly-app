@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { formatDistanceToNow } from "date-fns";
 import { blogType } from "./Blogs";
 import { LinkIcon } from "lucide-react";
 
@@ -12,12 +11,11 @@ type Props = {
 };
 
 export function Blog({ blog }: Props) {
-  const router = useRouter();
-  const openArticle = (country: string, title: string) => {
-    router.push(
-      `/blog?country=${encodeURIComponent(country)}&title=${encodeURIComponent(title)}`,
-    );
-  };
+  const description = blog.description;
+  const paragraphs = description
+    .split(".")
+    .map((i) => i.trim())
+    .filter(Boolean);
   return (
     <article key={blog.id}>
       {blog.country === "united states" && (
@@ -48,8 +46,10 @@ export function Blog({ blog }: Props) {
         </span>
       )}
       <h2>{blog.headline}</h2>
-      <Image alt="" src={blog.image} height={200} width={300} />
-      <h3>{blog.description}</h3>
+      <Image alt="" src={blog.image} height={800} width={800} />
+      {paragraphs.map((it, i) => (
+        <h3 key={i}>{it}</h3>
+      ))}
       <p>
         <strong>source: </strong>
         {blog.source}

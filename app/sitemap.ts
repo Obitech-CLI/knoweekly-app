@@ -13,6 +13,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: "https://knoweekly.world/news-discoveries?country=united+states",
+      changeFrequency: "daily",
+      priority: 0.9,
+    },
+    {
+      url: "https://knoweekly.world/news-discoveries?country=united+kingdom",
+      changeFrequency: "daily",
+      priority: 0.9,
+    },
+    {
+      url: "https://knoweekly.world/news-discoveries?country=canada",
+      changeFrequency: "daily",
+      priority: 0.9,
+    },
+    {
+      url: "https://knoweekly.world/news-discoveries?country=australia",
+      changeFrequency: "daily",
+      priority: 0.9,
+    },
+    {
       url: "https://knoweekly.world/about-us",
       changeFrequency: "monthly",
       priority: 0.8,

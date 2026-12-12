@@ -14,6 +14,7 @@ export default function LoadingSkeleton() {
           <div className={styles.headline}></div>
           <div className={styles.img}></div>
           <div className={styles.p}></div>
+          <div className={styles.p} style={{ width: "85%" }}></div>
           <div className={styles.source}></div>
           <div className={styles.url}></div>
         </div>

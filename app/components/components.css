@@ -1,15 +1,14 @@
 header {
-  width: 95%;
+  width: 98%;
   position: fixed;
-  top: 0;
+  top: 0.5rem;
   border: 2px solid #00539c;
-  z-index: 5;
+  z-index: 15;
   padding: 1rem 0.8rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   z-index: 10;
-  margin: 0.8rem 0;
   left: 50%;
   transform: translateX(-50%);
   border-radius: 30px;
@@ -87,6 +86,7 @@ header > div > button {
   background-color: transparent;
   color: var(--bg-txt);
   margin-left: -1rem;
+  margin-right: -0.5rem;
 }
 
 header > div {
@@ -130,33 +130,34 @@ header > div > img {
 
 .countries {
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  justify-content: center;
   gap: 1rem;
   padding: 0.3rem;
   position: fixed;
   inset: 0;
   z-index: 5;
-  backdrop-filter: blur(20px);
-  padding: 7rem 1rem 0;
+  backdrop-filter: blur(5px);
+  overflow: auto;
+  padding: 7rem 1rem 2rem;
 }
 
 .selectCountries > button {
   color: white;
   font-size: 1rem;
-  margin: auto;
+  margin: -0.3rem auto 0;
   width: 100%;
   border-radius: 50px;
   display: flex;
   align-items: center;
+  height: 55px;
   justify-content: space-between;
 }
 
-.countries > button > span.name {
+.countries > div > button > span.name {
   display: none;
 }
 
-.countries > button {
+.countries > div > button {
   padding: 0.5rem 1rem 0.5rem 0.5rem;
   text-transform: capitalize;
   box-shadow: var(--shadow);
@@ -172,14 +173,48 @@ header > div > img {
   width: 100%;
 }
 
-.countries > button > span:last-child {
+.countries > div > button > span:last-child {
   white-space: nowrap;
   width: fit-content;
 }
 
-.countries > button > span {
+.countries > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: 300px;
+  background-color: var(--header);
+  padding: 1rem;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  overflow: auto;
+  scrollbar-width: none;
+}
+
+.countries > div > button > span {
   width: 50px;
   height: fit-content;
   display: flex;
   flex-direction: column;
+}
+
+@media screen and (min-width: 550px) {
+  .selectCountries > button {
+    background-color: red;
+    width: 450px;
+  }
+
+  .footer nav {
+    align-items: center;
+  }
+}
+
+@media screen and (min-width: 850px) {
+  .selectCountries {
+    position: fixed;
+    top: 1.7rem;
+    z-index: 14;
+    right: 4rem;
+  }
 }

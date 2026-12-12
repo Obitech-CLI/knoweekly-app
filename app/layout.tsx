@@ -16,6 +16,7 @@ import {
 } from "next/font/google";
 import { AppThemeProvider } from "./contexts/themeContext";
 import GoogleAnalytics from "./components/GoogleAnalytics";
+import NetworkListener from "./components/Network";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Header />
               <GoogleAnalytics />
               {children}
+              <NetworkListener />
               <SuccessModal />
               <ErrorModal />
               <Footer />

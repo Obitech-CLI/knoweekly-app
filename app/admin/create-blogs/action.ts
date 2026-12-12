@@ -20,6 +20,8 @@ export const CreateBlog = async (prevData: any, formData: FormData) => {
 
   const now = new Date();
 
+  const today = now.toLocaleDateString("en-CA");
+
   const selectedDate = new Date(date);
 
   selectedDate.setHours(
@@ -48,7 +50,7 @@ export const CreateBlog = async (prevData: any, formData: FormData) => {
 
     const { error: storageError } = await supabase.storage
       .from("blog_images")
-      .upload(`${country}/${fileName}`, image, {
+      .upload(`${country}/${today}/${fileName}`, image, {
         contentType: image.type,
       });
 
@@ -58,7 +60,7 @@ export const CreateBlog = async (prevData: any, formData: FormData) => {
 
     const { data: fileUrl } = supabase.storage
       .from("blog_images")
-      .getPublicUrl(`${country}/${fileName}`);
+      .getPublicUrl(`${country}/${today}/${fileName}`);
 
     const { error: insertError } = await supabase.from("blogs").insert({
       country: country,

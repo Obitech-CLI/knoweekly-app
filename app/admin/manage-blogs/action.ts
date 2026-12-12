@@ -41,13 +41,22 @@ export const DeleteBlog = async (prevData: any, formData: FormData) => {
 
 export const EditBlog = async (prevData: any, formData: FormData) => {
   const id = formData.get("id") as string;
+  const date = formData.get("date") as string;
   const country = (formData.get("country") as string).trim().toLowerCase();
-  const title = (formData.get("title") as string).trim().toLowerCase();
-  const content = (formData.get("content") as string).trim().toLowerCase();
-  const sourceUrl = (formData.get("source-url") as string).trim().toLowerCase();
+  const headline = (formData.get("headline") as string).trim().toLowerCase();
+  const description = (formData.get("description") as string)
+    .trim()
+    .toLowerCase();
+  const source = (formData.get("source") as string).trim().toLowerCase();
+  const sourceUrl = (formData.get("source-link") as string)
+    .trim()
+    .toLowerCase();
   const image = formData.get("image") as File;
 
+  const rDate = new Date(date).toLocaleDateString("en-CA");
+
   const admin = await Admin();
+
   try {
     if (admin.permission !== "alpha" && admin.permission !== country) {
       return {
@@ -58,8 +67,9 @@ export const EditBlog = async (prevData: any, formData: FormData) => {
       const { error } = await supabase
         .from("blogs")
         .update({
-          title: title,
-          content: content,
+          headline: headline,
+          description: description,
+          source: source,
           source_url: sourceUrl,
         })
         .eq("id", id);
@@ -75,7 +85,7 @@ export const EditBlog = async (prevData: any, formData: FormData) => {
 
     const { error: storageError } = await supabase.storage
       .from("blog_images")
-      .upload(`${country}/${fileName}`, image, {
+      .upload(`${country}/${rDate}/${fileName}`, image, {
         contentType: image.type,
       });
 
@@ -88,19 +98,26 @@ export const EditBlog = async (prevData: any, formData: FormData) => {
 
     const { data: Url } = supabase.storage
       .from("blog_images")
-      .getPublicUrl(`${country}/${fileName}`);
+      .getPublicUrl(`${country}/${rDate}/${fileName}`);
 
     const { error } = await supabase
       .from("blogs")
       .update({
-        title: title,
-        content: content,
-        source_url: sourceUrl,
+        headline: headline,
+        description: description,
+        source: source,
+        source_link: sourceUrl,
         image: Url.publicUrl,
       })
       .eq("id", id);
 
     if (error) {
+      console.error("supabase error: ", {
+        message: error.message,
+        details: error.details,
+        cause: error.cause,
+        code: error.code,
+      });
       return { error: "failed to update blog. try again", success: "" };
     }
 

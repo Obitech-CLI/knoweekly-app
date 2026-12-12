@@ -47,7 +47,6 @@ export function Search() {
     const params = new URLSearchParams(searchParams.toString());
 
     params.set("selectedDate", newDate);
-    params.set("page", "1");
 
     router.replace(`/news-discoveries?${params.toString()}`);
   };
@@ -60,8 +59,6 @@ export function Search() {
     } else {
       params.delete("search");
     }
-
-    params.set("page", "1");
 
     router.push(`/news-discoveries?${params.toString()}`);
   };
