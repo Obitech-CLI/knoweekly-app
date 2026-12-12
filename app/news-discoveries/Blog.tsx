@@ -13,7 +13,7 @@ type Props = {
 export function Blog({ blog }: Props) {
   const description = blog.description;
   const paragraphs = description
-    .split(".")
+    .split(". ")
     .map((i) => i.trim())
     .filter(Boolean);
   return (

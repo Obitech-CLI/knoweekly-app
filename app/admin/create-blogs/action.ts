@@ -7,9 +7,7 @@ export const CreateBlog = async (prevData: any, formData: FormData) => {
   const date = (formData.get("date") as string).trim();
   const country = (formData.get("country") as string).trim().toLowerCase();
   const headline = (formData.get("headline") as string).trim().toLowerCase();
-  const description = (formData.get("description") as string)
-    .trim()
-    .toLowerCase();
+  const description = (formData.get("description") as string).trim();
   const source = (formData.get("source") as string).trim().toLowerCase();
   const sourceLink = (formData.get("source-link") as string)
     .trim()

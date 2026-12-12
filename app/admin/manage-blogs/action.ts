@@ -44,9 +44,7 @@ export const EditBlog = async (prevData: any, formData: FormData) => {
   const date = formData.get("date") as string;
   const country = (formData.get("country") as string).trim().toLowerCase();
   const headline = (formData.get("headline") as string).trim().toLowerCase();
-  const description = (formData.get("description") as string)
-    .trim()
-    .toLowerCase();
+  const description = (formData.get("description") as string).trim();
   const source = (formData.get("source") as string).trim().toLowerCase();
   const sourceUrl = (formData.get("source-link") as string)
     .trim()
@@ -70,7 +68,7 @@ export const EditBlog = async (prevData: any, formData: FormData) => {
           headline: headline,
           description: description,
           source: source,
-          source_url: sourceUrl,
+          source_link: sourceUrl,
         })
         .eq("id", id);
 
