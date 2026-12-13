@@ -217,6 +217,11 @@ main.home {
     width: 600px;
     margin: 2rem auto;
   }
+
+  .preferred_countries > h3 {
+    width: 600px;
+    align-self: center;
+  }
 }
 
 @media screen and (min-width: 850px) {
@@ -228,5 +233,28 @@ main.home {
     position: absolute;
     right: 1rem;
     top: 0;
+  }
+
+  .preferred_countries > h3 {
+    width: 700px;
+    align-self: center;
+  }
+}
+
+@media screen and (min-width: 900px) {
+  .preferred_countries > div {
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+@media screen and (min-width: 950px) {
+  .Hero {
+    width: 850px;
+    align-self: center;
+  }
+
+  .Hero > img {
+    border-radius: 10px;
   }
 }

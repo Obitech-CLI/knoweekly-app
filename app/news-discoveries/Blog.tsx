@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { blogType } from "./Blogs";
-import { LinkIcon } from "lucide-react";
+import { Link2, LinkIcon } from "lucide-react";
 
 type Props = {
   blog: blogType;
@@ -45,8 +45,17 @@ export function Blog({ blog }: Props) {
           })}
         </span>
       )}
+      {blog.country === "australia" && (
+        <span>
+          {new Date(blog.created_at).toLocaleDateString("en-AU", {
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+          })}
+        </span>
+      )}
       <h2>{blog.headline}</h2>
-      <Image alt="" src={blog.image} height={800} width={800} />
+      <Image alt="" src={blog.image} height={800} width={800} loading="eager" />
       {paragraphs.map((it, i) => (
         <h3 key={i}>{it}</h3>
       ))}
@@ -55,7 +64,7 @@ export function Blog({ blog }: Props) {
         {blog.source}
       </p>
       <Link href={blog.source_link}>
-        read full story <LinkIcon />
+        read full story <Link2 />
       </Link>
     </article>
   );
