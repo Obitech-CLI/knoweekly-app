@@ -82,7 +82,7 @@ main.blogs > fieldset {
   height: fit-content;
   object-fit: cover;
   border-radius: 20px;
-  background-color: grey;
+  background-color: rgb(77, 74, 74);
 }
 
 .blog > article h2 {
