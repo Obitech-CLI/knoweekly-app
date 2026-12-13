@@ -17,7 +17,6 @@ import {
 import { AppThemeProvider } from "./contexts/themeContext";
 import GoogleAnalytics from "./components/GoogleAnalytics";
 import NetworkListener from "./components/Network";
-import Script from "next/script";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -50,14 +49,6 @@ const fraunces = Fraunces({
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        <Script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7781201150025077"
-          crossOrigin="anonymous"
-          strategy="afterInteractive"
-        />
-      </head>
       <body
         className={`${inter.variable} ${poppins.variable} ${jakarta.variable} ${bodoni.variable} ${fraunces.variable}`}
       >
