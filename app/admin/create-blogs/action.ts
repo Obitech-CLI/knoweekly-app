@@ -12,7 +12,6 @@ export const CreateBlog = async (prevData: any, formData: FormData) => {
   const sourceLink = (formData.get("source-link") as string)
     .trim()
     .toLowerCase();
-  const image = formData.get("image") as File;
 
   const admin = await Admin();
 
@@ -34,31 +33,11 @@ export const CreateBlog = async (prevData: any, formData: FormData) => {
       return { error: "empty input detected", success: "" };
     }
 
-    if (!image || image.size === 0) {
-      return { error: "no image uploaded", success: "" };
-    }
-
     if (admin.permission !== country && admin.permission !== "alpha") {
       return {
         error: `you are only authorised to create blog for ${admin.permission}`,
       };
     }
-
-    const fileName = `${Date.now()}-${image.name}`;
-
-    const { error: storageError } = await supabase.storage
-      .from("blog_images")
-      .upload(`${country}/${today}/${fileName}`, image, {
-        contentType: image.type,
-      });
-
-    if (storageError) {
-      return { error: "storage failed to save image. try again", success: "" };
-    }
-
-    const { data: fileUrl } = supabase.storage
-      .from("blog_images")
-      .getPublicUrl(`${country}/${today}/${fileName}`);
 
     const { error: insertError } = await supabase.from("blogs").insert({
       country: country,
@@ -66,7 +45,6 @@ export const CreateBlog = async (prevData: any, formData: FormData) => {
       description: description,
       source: source,
       source_link: sourceLink,
-      image: fileUrl.publicUrl,
       created_at: selectedDate.toISOString(),
     });
 

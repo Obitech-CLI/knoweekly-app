@@ -13,7 +13,6 @@ export type blogType = {
   description: string;
   source: string;
   source_link: string;
-  image: string;
 };
 
 type Type = {

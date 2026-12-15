@@ -23,9 +23,10 @@ main.blogs > fieldset {
 }
 
 .blogs > .heading {
-  border: var(--border);
   border-radius: 20px;
   margin: 0 0.5rem;
+  border: var(--border);
+  border-radius: 20px;
 }
 
 .blogs > .heading > div > div {
@@ -66,6 +67,14 @@ main.blogs > fieldset {
   gap: 2rem;
 }
 
+.blog span.blog-country {
+  position: absolute;
+  right: 0rem;
+  color: #00539c;
+  text-transform: capitalize;
+  box-shadow: none;
+}
+
 .today > div {
   display: flex;
   flex-direction: column;
@@ -74,7 +83,12 @@ main.blogs > fieldset {
   border: var(--border);
   padding: 1rem 2rem;
   border-radius: 20px;
+  margin: 0 1.5rem;
   text-transform: capitalize;
+}
+
+.today > h2 {
+  margin: 0 2rem;
 }
 
 .blog > article img {
@@ -92,7 +106,7 @@ main.blogs > fieldset {
 .blog > article h3 {
   padding: 0.5rem;
   color: var(--des-color);
-  font-size: 1.3rem;
+  font-size: 1.1rem;
 }
 
 .blog > article h3::first-letter {
@@ -127,11 +141,12 @@ main.blogs > fieldset {
   background-color: #00539c;
   color: white;
   border: none;
+  justify-content: center;
 }
 
 .blog > article > a:hover {
   background-color: transparent;
-  color: rgba(0, 0, 0, 0.8);
+  color: var(--bg-txt);
   border: 1.5px solid #00539c;
 }
 

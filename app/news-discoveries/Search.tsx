@@ -65,7 +65,7 @@ export function Search() {
 
   const formattedDate =
     new Date(`${date}T12:00:00`).toDateString() === new Date().toDateString()
-      ? "Today"
+      ? "Latest Discoveries"
       : new Date(`${date}T12:00:00`).toLocaleDateString("en-GB", {
           day: "2-digit",
           weekday: "long",
@@ -73,7 +73,7 @@ export function Search() {
         });
 
   return (
-    <fieldset style={{ margin: "0 0.5rem" }}>
+    <fieldset style={{ margin: "0 1rem" }}>
       <h2>{formattedDate}</h2>
 
       <label>

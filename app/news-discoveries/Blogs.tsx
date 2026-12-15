@@ -14,7 +14,6 @@ export type blogType = {
   description: string;
   source: string;
   source_link: string;
-  image: string;
 };
 
 type Type = {
@@ -58,15 +57,15 @@ export async function Blogs({
       {!res.today && country ? (
         <div className="today">
           <div>
-            <h2>Today's news discoveries are being prepared</h2>
+            <h3>Latest news discoveries are being prepared</h3>
 
             <ClipLoader color="var(--bg-txt)" />
             <p>preparing news...</p>
           </div>
-          <h3>
-            Explore the latest published stories while we prepare todays
+          <h2>
+            Explore the latest published stories while we prepare recent
             discoveries
-          </h3>
+          </h2>
         </div>
       ) : null}
       {res.blogs && (

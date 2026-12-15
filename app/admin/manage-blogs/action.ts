@@ -49,7 +49,6 @@ export const EditBlog = async (prevData: any, formData: FormData) => {
   const sourceUrl = (formData.get("source-link") as string)
     .trim()
     .toLowerCase();
-  const image = formData.get("image") as File;
 
   const rDate = new Date(date).toLocaleDateString("en-CA");
 
@@ -61,42 +60,6 @@ export const EditBlog = async (prevData: any, formData: FormData) => {
         error: `you are only authorised to edit blog for ${admin.permission}`,
       };
     }
-    if (!image || image.size === 0) {
-      const { error } = await supabase
-        .from("blogs")
-        .update({
-          headline: headline,
-          description: description,
-          source: source,
-          source_link: sourceUrl,
-        })
-        .eq("id", id);
-
-      if (error) {
-        return { error: "failed to update blog. try again", success: "" };
-      }
-
-      return { success: "blog updated success", error: "" };
-    }
-
-    const fileName = `${Date.now()}-${image.name}`;
-
-    const { error: storageError } = await supabase.storage
-      .from("blog_images")
-      .upload(`${country}/${rDate}/${fileName}`, image, {
-        contentType: image.type,
-      });
-
-    if (storageError) {
-      return {
-        error: "failed to save new image file to storage. try again",
-        success: "",
-      };
-    }
-
-    const { data: Url } = supabase.storage
-      .from("blog_images")
-      .getPublicUrl(`${country}/${rDate}/${fileName}`);
 
     const { error } = await supabase
       .from("blogs")
@@ -105,17 +68,10 @@ export const EditBlog = async (prevData: any, formData: FormData) => {
         description: description,
         source: source,
         source_link: sourceUrl,
-        image: Url.publicUrl,
       })
       .eq("id", id);
 
     if (error) {
-      console.error("supabase error: ", {
-        message: error.message,
-        details: error.details,
-        cause: error.cause,
-        code: error.code,
-      });
       return { error: "failed to update blog. try again", success: "" };
     }
 

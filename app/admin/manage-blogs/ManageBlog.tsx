@@ -68,7 +68,6 @@ export function ManageBlog({ blog }: Props) {
           })}
         </span>
         <h2>{blog.headline}</h2>
-        <Image alt="" src={blog.image} height={200} width={300} />
         {paragraphs.map((it, i) => (
           <h3 key={i}>{it}</h3>
         ))}
@@ -114,10 +113,6 @@ export function ManageBlog({ blog }: Props) {
               defaultValue={blog.headline}
               placeholder="update headline..."
             />
-          </label>
-          <label>
-            image
-            <input type="file" name="image" accept="image/*" />
           </label>
           <label>
             description
