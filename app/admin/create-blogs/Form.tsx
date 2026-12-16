@@ -49,6 +49,14 @@ export function AddForm() {
       setErrorMsg(state.error);
     }
   }, [state]);
+
+  useEffect(() => {
+    document.body.style.overflow = showCountries ? "hidden" : "";
+
+    return () => {
+      document.body.style.overflow = "auto";
+    };
+  }, [showCountries]);
   return (
     <form action={action} className="create">
       <label>

@@ -336,6 +336,7 @@ label.select > div {
   gap: 1rem;
   padding: 7rem 0 4rem;
   color: var(--bg-txt);
+  overflow: auto;
 }
 
 label.select > div ul {
