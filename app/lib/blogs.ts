@@ -62,7 +62,7 @@ export const getBlogs = async (
       if (error) {
         return {
           error: `failed to discover news for 
-        ${country}. check your internet connection and try again`,
+        ${country}. please check your internet connection and try again`,
           today: false,
         };
       }
