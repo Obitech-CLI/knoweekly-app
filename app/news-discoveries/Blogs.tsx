@@ -7,7 +7,7 @@ import { ClipLoader } from "react-spinners";
 import { Search } from "./Search";
 
 export type storyType = {
-  storyid: number;
+  id: number;
   headline: string;
   description: string;
   source: string;
@@ -85,11 +85,7 @@ export async function Blogs({
               {res.news.map((news) => (
                 <div key={news.id} className="blog">
                   {news.stories.map((story) => (
-                    <Blog
-                      key={story.storyid + news.id}
-                      story={story}
-                      news={news}
-                    />
+                    <Blog key={story.id + news.id} story={story} news={news} />
                   ))}
                 </div>
               ))}

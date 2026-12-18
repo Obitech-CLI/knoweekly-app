@@ -6,7 +6,7 @@ import { supabase } from "@/app/lib/supabase/supabase";
 export const DeleteBlog = async (prevData: any, formData: FormData) => {
   const newsId = formData.get("newsid") as string;
   const confirm = (formData.get("confirm") as string).trim().toLowerCase();
-  const storyid = formData.get("storyid") as string;
+  const id = formData.get("id") as string;
 
   const admin = await Admin();
   try {
@@ -37,9 +37,7 @@ export const DeleteBlog = async (prevData: any, formData: FormData) => {
     if (error)
       return { error: "something went wrong. please try again", success: "" };
 
-    const updatedContent = data.stories.filter(
-      (story: any) => story.storyid !== storyid,
-    );
+    const updatedContent = data.stories.filter((story: any) => story.id !== id);
 
     const { error: updateError } = await supabase
       .from("blogs")
@@ -59,11 +57,11 @@ export const DeleteBlog = async (prevData: any, formData: FormData) => {
 
 export const EditBlog = async (prevData: any, formData: FormData) => {
   const newsId = formData.get("newsid") as string;
-  const storyid = formData.get("storyid") as string;
+  const id = formData.get("id") as string;
   const country = formData.get("country") as string;
 
   const updatedStory = {
-    storyid,
+    id,
     headline: (formData.get("headline") as string).trim(),
     description: (formData.get("description") as string).trim(),
     source: (formData.get("source") as string).trim(),
@@ -89,7 +87,7 @@ export const EditBlog = async (prevData: any, formData: FormData) => {
       return { error: "something went wrong. please try again", success: "" };
 
     const updatedContent = data.stories.map((story: any) =>
-      story.storyid === storyid ? updatedStory : story,
+      story.id === id ? updatedStory : story,
     );
 
     const { error: updateError } = await supabase

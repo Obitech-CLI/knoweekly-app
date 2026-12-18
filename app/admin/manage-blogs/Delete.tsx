@@ -44,7 +44,7 @@ export function DeleteButton({ newsId, storyId, setDeleting }: Props) {
             <X />
           </button>
           <input type="hidden" name="newsid" defaultValue={newsId} />
-          <input type="hidden" name="storyid" defaultValue={storyId} />
+          <input type="hidden" name="id" defaultValue={storyId} />
           <label>
             type in <strong>"i want to delete"</strong>
             <input

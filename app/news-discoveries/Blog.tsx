@@ -16,7 +16,7 @@ export function Blog({ news, story }: Props) {
     .map((i) => i.trim())
     .filter(Boolean);
   return (
-    <article key={story.storyid}>
+    <article key={story.id}>
       <span>
         {new Date(news.created_at).toLocaleDateString("en-GB", {
           year: "numeric",

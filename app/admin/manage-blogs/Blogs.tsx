@@ -5,7 +5,7 @@ import { Countries } from "@/app/components/Countries";
 import { ClipLoader } from "react-spinners";
 
 export type storyType = {
-  storyid: number;
+  id: number;
   headline: string;
   description: string;
   source: string;
@@ -83,7 +83,7 @@ export async function Blogs({
                 <div key={news.id} className="blog">
                   {news.stories.map((story) => (
                     <ManageBlog
-                      key={story.storyid + news.id}
+                      key={story.id + news.id}
                       story={story}
                       news={news}
                     />

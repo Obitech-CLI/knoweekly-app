@@ -105,7 +105,7 @@ export function ManageBlog({ news, story }: Props) {
           </button>
           <h3>update blog</h3>
           <input type="hidden" name="newsid" defaultValue={news.id} />
-          <input type="hidden" name="storyid" defaultValue={story.storyid} />
+          <input type="hidden" name="id" defaultValue={story.id} />
           <input type="hidden" name="date" defaultValue={date} />
           <input type="hidden" name="country" defaultValue={news.country} />
           <label>
@@ -151,7 +151,7 @@ export function ManageBlog({ news, story }: Props) {
       {deleting && (
         <DeleteButton
           newsId={news.id}
-          storyId={story.storyid}
+          storyId={story.id}
           setDeleting={setDeleting}
         />
       )}
