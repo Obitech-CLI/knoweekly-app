@@ -1,22 +1,26 @@
 import { getBlogs } from "@/app/lib/blogs";
 import { ManageBlog } from "./ManageBlog";
-import { Search } from "./Search";
 import { RetryButton } from "@/app/components/Retry";
 import { Countries } from "@/app/components/Countries";
 import { ClipLoader } from "react-spinners";
 
-export type blogType = {
-  id: number;
-  created_at: string;
-  country: string;
+export type storyType = {
+  storyid: number;
   headline: string;
   description: string;
   source: string;
-  source_link: string;
+  source_url: string;
+};
+
+export type newsType = {
+  id: number;
+  created_at: string;
+  country: string;
+  stories: storyType[];
 };
 
 type Type = {
-  blogs?: blogType[];
+  news?: newsType[];
   error?: string;
   today?: boolean;
 };
@@ -32,6 +36,7 @@ export async function Blogs({
 }) {
   const { country, search, selectedDate } = await searchParams;
   const res: Type = await getBlogs(country, search, selectedDate);
+
   return (
     <div className="blogs">
       {Countries.map((c) => (
@@ -54,25 +59,38 @@ export async function Blogs({
       {!res.today && country ? (
         <div className="today">
           <div>
-            <h2>Today's news discoveries are being prepared</h2>
+            <h3>Latest news discoveries are being prepared</h3>
 
             <ClipLoader color="var(--bg-txt)" />
             <p>preparing news...</p>
           </div>
-          <h3>
-            Explore the latest published stories while we prepare todays
+          <h2>
+            Explore the latest published stories while we prepare recent
             discoveries
-          </h3>
+          </h2>
         </div>
       ) : null}
-      {res.blogs && (
+      {res.news && (
         <>
-          {res.blogs.length > 0 && (
-            <div className="blog">
-              {res.blogs.map((blog) => (
-                <ManageBlog key={blog.id} blog={blog} />
+          {search && res.news.length ? (
+            <h3 className="match">
+              Found {res.news.length} match for search "{search}"
+            </h3>
+          ) : null}
+          {res.news.length > 0 && (
+            <>
+              {res.news.map((news) => (
+                <div key={news.id} className="blog">
+                  {news.stories.map((story) => (
+                    <ManageBlog
+                      key={story.storyid + news.id}
+                      story={story}
+                      news={news}
+                    />
+                  ))}
+                </div>
               ))}
-            </div>
+            </>
           )}
         </>
       )}

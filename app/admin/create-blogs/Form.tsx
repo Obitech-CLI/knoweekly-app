@@ -103,21 +103,10 @@ export function AddForm() {
           </div>
         )}
       </label>
+
       <label>
-        headline
-        <input type="text" name="headline" placeholder="enter headline..." />
-      </label>
-      <label>
-        description
-        <textarea name="description" placeholder="enter description..." />
-      </label>
-      <label>
-        source
-        <input name="source" placeholder="enter source..." />
-      </label>
-      <label>
-        source link
-        <input name="source-link" placeholder="enter source link..." />
+        stories
+        <textarea name="stories" placeholder="enter json stories..." />
       </label>
       <button type="submit" disabled={pending}>
         {pending ? "creating..." : "create"}

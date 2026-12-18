@@ -75,12 +75,12 @@ export const getBlogs = async (
       }
 
       return {
-        blogs: data,
+        news: data,
         today: false,
       };
     }
 
-    return { blogs: data, today: true };
+    return { news: data, today: true };
   } catch (err) {
     console.error(err);
     return { error: "server error" };

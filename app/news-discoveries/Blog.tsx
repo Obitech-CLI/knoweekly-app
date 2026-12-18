@@ -1,39 +1,40 @@
 "use client";
 
 import Link from "next/link";
-import { blogType } from "./Blogs";
 import { ExternalLink } from "lucide-react";
+import { newsType, storyType } from "./Blogs";
 
 type Props = {
-  blog: blogType;
+  story: storyType;
+  news: newsType;
 };
 
-export function Blog({ blog }: Props) {
-  const description = blog.description;
+export function Blog({ news, story }: Props) {
+  const description = story.description;
   const paragraphs = description
     .split(". ")
     .map((i) => i.trim())
     .filter(Boolean);
   return (
-    <article key={blog.id}>
+    <article key={story.storyid}>
       <span>
-        {new Date(blog.created_at).toLocaleDateString("en-GB", {
+        {new Date(news.created_at).toLocaleDateString("en-GB", {
           year: "numeric",
           month: "long",
           day: "numeric",
         })}
       </span>
 
-      <span className="blog-country">{blog.country.toUpperCase()}</span>
-      <h2>{blog.headline}</h2>
+      <span className="blog-country">{news.country.toUpperCase()}</span>
+      <h2>{story.headline}</h2>
       {paragraphs.map((it, i) => (
         <h3 key={i}>{it}</h3>
       ))}
       <p>
         <strong>source: </strong>
-        {blog.source}
+        {story.source}
       </p>
-      <Link href={blog.source_link}>
+      <Link href={story.source_url}>
         read full story <ExternalLink />
       </Link>
     </article>

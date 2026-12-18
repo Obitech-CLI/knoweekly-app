@@ -8,9 +8,9 @@ import { useRouter } from "next/navigation";
 import { ClipLoader } from "react-spinners";
 
 type Props = {
-  id: number;
+  newsId: number;
+  storyId: number;
   setDeleting: React.Dispatch<SetStateAction<boolean>>;
-  editing: boolean;
 };
 
 const initialState = {
@@ -18,7 +18,7 @@ const initialState = {
   success: "",
 };
 
-export function DeleteButton({ id, setDeleting, editing }: Props) {
+export function DeleteButton({ newsId, storyId, setDeleting }: Props) {
   const [state, action, pending] = useActionState(DeleteBlog, initialState);
 
   const { setSuccessMsg } = useSuccessModal();
@@ -43,7 +43,8 @@ export function DeleteButton({ id, setDeleting, editing }: Props) {
           <button type="button" onClick={() => setDeleting(false)}>
             <X />
           </button>
-          <input type="hidden" name="id" defaultValue={id} />
+          <input type="hidden" name="newsid" defaultValue={newsId} />
+          <input type="hidden" name="storyid" defaultValue={storyId} />
           <label>
             type in <strong>"i want to delete"</strong>
             <input

@@ -3,15 +3,15 @@
 import { useActionState, useEffect, useState } from "react";
 import { DeleteButton } from "./Delete";
 import { EditBlog } from "./action";
-import Image from "next/image";
-import { Edit, Link2, Trash2, X } from "lucide-react";
+import { Edit, ExternalLink, Trash2, X } from "lucide-react";
 import { useErrorModal, useSuccessModal } from "@/app/contexts/feedbackContext";
 import { useRouter } from "next/navigation";
-import { blogType } from "./Blogs";
 import Link from "next/link";
+import { newsType, storyType } from "./Blogs";
 
 type Props = {
-  blog: blogType;
+  story: storyType;
+  news: newsType;
 };
 
 const initialState = {
@@ -19,7 +19,7 @@ const initialState = {
   success: "",
 };
 
-export function ManageBlog({ blog }: Props) {
+export function ManageBlog({ news, story }: Props) {
   const [editing, setEditing] = useState(false);
   const [deleting, setDeleting] = useState(false);
 
@@ -49,11 +49,11 @@ export function ManageBlog({ blog }: Props) {
     };
   }, [editing, deleting]);
 
-  const date = new Date(blog.created_at).toLocaleDateString();
+  const date = new Date(news.created_at).toLocaleDateString();
 
-  const description = blog.description;
+  const description = story.description;
   const paragraphs = description
-    .split(".")
+    .split(". ")
     .map((i) => i.trim())
     .filter(Boolean);
 
@@ -61,22 +61,24 @@ export function ManageBlog({ blog }: Props) {
     <>
       <article>
         <span>
-          {new Date(blog.created_at).toLocaleDateString("en-CA", {
+          {new Date(news.created_at).toLocaleDateString("en-GB", {
             year: "numeric",
             month: "long",
             day: "numeric",
           })}
         </span>
-        <h2>{blog.headline}</h2>
+
+        <span className="blog-country">{news.country.toUpperCase()}</span>
+        <h2>{story.headline}</h2>
         {paragraphs.map((it, i) => (
           <h3 key={i}>{it}</h3>
         ))}
         <p>
           <strong>source: </strong>
-          {blog.source}
+          {story.source}
         </p>
-        <Link href={blog.source_link}>
-          read full story <Link2 />
+        <Link href={story.source_url}>
+          read full story <ExternalLink />
         </Link>
         <div
           style={{
@@ -102,15 +104,16 @@ export function ManageBlog({ blog }: Props) {
             <X />
           </button>
           <h3>update blog</h3>
-          <input type="hidden" name="id" defaultValue={blog.id} />
+          <input type="hidden" name="newsid" defaultValue={news.id} />
+          <input type="hidden" name="storyid" defaultValue={story.storyid} />
           <input type="hidden" name="date" defaultValue={date} />
-          <input type="hidden" name="country" defaultValue={blog.country} />
+          <input type="hidden" name="country" defaultValue={news.country} />
           <label>
             title
             <input
               type="input"
               name="headline"
-              defaultValue={blog.headline}
+              defaultValue={story.headline}
               placeholder="update headline..."
             />
           </label>
@@ -118,7 +121,7 @@ export function ManageBlog({ blog }: Props) {
             description
             <textarea
               name="description"
-              defaultValue={blog.description}
+              defaultValue={story.description}
               placeholder="update description..."
             />
           </label>
@@ -127,7 +130,7 @@ export function ManageBlog({ blog }: Props) {
             <input
               type="input"
               name="source"
-              defaultValue={blog.source}
+              defaultValue={story.source}
               placeholder="update source..."
             />
           </label>
@@ -136,7 +139,7 @@ export function ManageBlog({ blog }: Props) {
             <input
               type="input"
               name="source-link"
-              defaultValue={blog.source_link}
+              defaultValue={story.source_url}
               placeholder="update source link..."
             />
           </label>
@@ -147,9 +150,9 @@ export function ManageBlog({ blog }: Props) {
       )}
       {deleting && (
         <DeleteButton
-          id={blog.id}
+          newsId={news.id}
+          storyId={story.storyid}
           setDeleting={setDeleting}
-          editing={editing}
         />
       )}
     </>

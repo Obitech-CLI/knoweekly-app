@@ -6,18 +6,23 @@ import { Countries } from "../components/Countries";
 import { ClipLoader } from "react-spinners";
 import { Search } from "./Search";
 
-export type blogType = {
-  id: number;
-  created_at: string;
-  country: string;
+export type storyType = {
+  storyid: number;
   headline: string;
   description: string;
   source: string;
-  source_link: string;
+  source_url: string;
+};
+
+export type newsType = {
+  id: number;
+  created_at: string;
+  country: string;
+  stories: storyType[];
 };
 
 type Type = {
-  blogs?: blogType[];
+  news?: newsType[];
   error?: string;
   today?: boolean;
 };
@@ -68,19 +73,27 @@ export async function Blogs({
           </h2>
         </div>
       ) : null}
-      {res.blogs && (
+      {res.news && (
         <>
-          {search && res.blogs.length ? (
+          {search && res.news.length ? (
             <h3 className="match">
-              Found {res.blogs.length} match for search "{search}"
+              Found {res.news.length} match for search "{search}"
             </h3>
           ) : null}
-          {res.blogs.length > 0 && (
-            <div className="blog">
-              {res.blogs.map((blog) => (
-                <Blog key={blog.id} blog={blog} />
+          {res.news.length > 0 && (
+            <>
+              {res.news.map((news) => (
+                <div key={news.id} className="blog">
+                  {news.stories.map((story) => (
+                    <Blog
+                      key={story.storyid + news.id}
+                      story={story}
+                      news={news}
+                    />
+                  ))}
+                </div>
               ))}
-            </div>
+            </>
           )}
         </>
       )}

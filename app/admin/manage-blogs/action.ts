@@ -4,12 +4,13 @@ import { Admin } from "@/app/lib/admin";
 import { supabase } from "@/app/lib/supabase/supabase";
 
 export const DeleteBlog = async (prevData: any, formData: FormData) => {
-  const id = formData.get("id") as string;
+  const newsId = formData.get("newsid") as string;
   const confirm = (formData.get("confirm") as string).trim().toLowerCase();
+  const storyid = formData.get("storyid") as string;
 
   const admin = await Admin();
   try {
-    if (!id) {
+    if (!newsId) {
       return { error: "invalid request", success: "" };
     }
 
@@ -26,10 +27,27 @@ export const DeleteBlog = async (prevData: any, formData: FormData) => {
     if (confirm.toLowerCase().trim() !== "i want to delete") {
       return { error: "invalid confirm message", success: "" };
     }
-    const { error } = await supabase.from("blogs").delete().eq("id", id);
 
-    if (error) {
-      return { error: "failed to delete blog. try again", success: "" };
+    const { data, error } = await supabase
+      .from("blogs")
+      .select("stories")
+      .eq("id", newsId)
+      .single();
+
+    if (error)
+      return { error: "something went wrong. please try again", success: "" };
+
+    const updatedContent = data.stories.filter(
+      (story: any) => story.storyid !== storyid,
+    );
+
+    const { error: updateError } = await supabase
+      .from("blogs")
+      .update({ stories: updatedContent })
+      .eq("id", newsId);
+
+    if (updateError) {
+      return { error: "failed to delete blog. please try again", success: "" };
     }
 
     return { success: "blog deleted success", error: "" };
@@ -40,17 +58,17 @@ export const DeleteBlog = async (prevData: any, formData: FormData) => {
 };
 
 export const EditBlog = async (prevData: any, formData: FormData) => {
-  const id = formData.get("id") as string;
-  const date = formData.get("date") as string;
-  const country = (formData.get("country") as string).trim().toLowerCase();
-  const headline = (formData.get("headline") as string).trim().toLowerCase();
-  const description = (formData.get("description") as string).trim();
-  const source = (formData.get("source") as string).trim().toLowerCase();
-  const sourceUrl = (formData.get("source-link") as string)
-    .trim()
-    .toLowerCase();
+  const newsId = formData.get("newsid") as string;
+  const storyid = formData.get("storyid") as string;
+  const country = formData.get("country") as string;
 
-  const rDate = new Date(date).toLocaleDateString("en-CA");
+  const updatedStory = {
+    storyid,
+    headline: (formData.get("headline") as string).trim(),
+    description: (formData.get("description") as string).trim(),
+    source: (formData.get("source") as string).trim(),
+    source_url: (formData.get("source-link") as string).trim(),
+  };
 
   const admin = await Admin();
 
@@ -61,17 +79,27 @@ export const EditBlog = async (prevData: any, formData: FormData) => {
       };
     }
 
-    const { error } = await supabase
+    const { data, error } = await supabase
+      .from("blogs")
+      .select("stories")
+      .eq("id", newsId)
+      .single();
+
+    if (error)
+      return { error: "something went wrong. please try again", success: "" };
+
+    const updatedContent = data.stories.map((story: any) =>
+      story.storyid === storyid ? updatedStory : story,
+    );
+
+    const { error: updateError } = await supabase
       .from("blogs")
       .update({
-        headline: headline,
-        description: description,
-        source: source,
-        source_link: sourceUrl,
+        stories: updatedContent,
       })
-      .eq("id", id);
+      .eq("id", newsId);
 
-    if (error) {
+    if (updateError) {
       return { error: "failed to update blog. try again", success: "" };
     }
 

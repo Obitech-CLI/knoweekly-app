@@ -6,12 +6,9 @@ import { supabase } from "@/app/lib/supabase/supabase";
 export const CreateBlog = async (prevData: any, formData: FormData) => {
   const date = (formData.get("date") as string).trim();
   const country = (formData.get("country") as string).trim().toLowerCase();
-  const headline = (formData.get("headline") as string).trim().toLowerCase();
-  const description = (formData.get("description") as string).trim();
-  const source = (formData.get("source") as string).trim().toLowerCase();
-  const sourceLink = (formData.get("source-link") as string)
-    .trim()
-    .toLowerCase();
+  const stories = (formData.get("stories") as string).trim();
+
+  const data = JSON.parse(stories);
 
   const admin = await Admin();
 
@@ -29,7 +26,7 @@ export const CreateBlog = async (prevData: any, formData: FormData) => {
   );
 
   try {
-    if (!country || !headline || !description || !sourceLink || !source) {
+    if (!country || !stories) {
       return { error: "empty input detected", success: "" };
     }
 
@@ -41,11 +38,8 @@ export const CreateBlog = async (prevData: any, formData: FormData) => {
 
     const { error: insertError } = await supabase.from("blogs").insert({
       country: country,
-      headline: headline,
-      description: description,
-      source: source,
-      source_link: sourceLink,
       created_at: selectedDate.toISOString(),
+      stories: data,
     });
 
     if (insertError) {
