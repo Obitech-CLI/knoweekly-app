@@ -8,6 +8,7 @@ import { useErrorModal, useSuccessModal } from "@/app/contexts/feedbackContext";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { newsType, storyType } from "./Blogs";
+import Image from "next/image";
 
 type Props = {
   story: storyType;
@@ -70,6 +71,9 @@ export function ManageBlog({ news, story }: Props) {
 
         <span className="blog-country">{news.country.toUpperCase()}</span>
         <h2>{story.headline}</h2>
+        {story.image && (
+          <Image src={story.image} alt="" width={300} height={200} />
+        )}
         {paragraphs.map((it, i) => (
           <h3 key={i}>{it}</h3>
         ))}

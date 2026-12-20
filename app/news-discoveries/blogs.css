@@ -44,6 +44,7 @@ main.blogs > fieldset {
   display: flex;
   flex-direction: column;
   gap: 2rem;
+  padding: 0 0.5rem;
 }
 
 .blogs > .blog > article {
@@ -67,9 +68,9 @@ main.blogs > fieldset {
   gap: 2rem;
 }
 
-.blog span.blog-country {
+.blog .blog-country {
   position: absolute;
-  right: 0rem;
+  right: 0.8rem;
   color: #00539c;
   text-transform: capitalize;
   box-shadow: none;
@@ -93,9 +94,9 @@ main.blogs > fieldset {
 
 .blog > article img {
   width: 100%;
-  height: fit-content;
+  height: 250px;
   object-fit: cover;
-  border-radius: 20px;
+  border-radius: 10px;
   background-color: rgb(77, 74, 74);
 }
 
@@ -135,7 +136,7 @@ main.blogs > fieldset {
   display: flex;
   align-items: center;
   padding: 0.8rem 1.5rem;
-  border-radius: 30px;
+  border-radius: 10px;
   text-transform: capitalize;
   gap: 0.5rem;
   background-color: #00539c;

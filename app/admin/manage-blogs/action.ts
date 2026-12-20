@@ -60,13 +60,7 @@ export const EditBlog = async (prevData: any, formData: FormData) => {
   const id = formData.get("id") as string;
   const country = formData.get("country") as string;
 
-  const updatedStory = {
-    id,
-    headline: (formData.get("headline") as string).trim(),
-    description: (formData.get("description") as string).trim(),
-    source: (formData.get("source") as string).trim(),
-    source_url: (formData.get("source-link") as string).trim(),
-  };
+  console.log(Number(id) - 1);
 
   const admin = await Admin();
 
@@ -86,8 +80,19 @@ export const EditBlog = async (prevData: any, formData: FormData) => {
     if (error)
       return { error: "something went wrong. please try again", success: "" };
 
+    const updatedStory = {
+      id,
+      image: data.stories[Number(id) - 1].image,
+      headline: (formData.get("headline") as string).trim(),
+      description: (formData.get("description") as string).trim(),
+      source: (formData.get("source") as string).trim(),
+      source_url: (formData.get("source-link") as string).trim(),
+    };
+
+    console.log(JSON.stringify(updatedStory));
+
     const updatedContent = data.stories.map((story: any) =>
-      story.id === id ? updatedStory : story,
+      story.id === Number(id) ? updatedStory : story,
     );
 
     const { error: updateError } = await supabase

@@ -10,6 +10,7 @@ export type storyType = {
   description: string;
   source: string;
   source_url: string;
+  image: string;
 };
 
 export type newsType = {

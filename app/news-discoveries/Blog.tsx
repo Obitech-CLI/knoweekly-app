@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
 import { newsType, storyType } from "./Blogs";
+import Image from "next/image";
 
 type Props = {
   story: storyType;
@@ -26,7 +27,13 @@ export function Blog({ news, story }: Props) {
       </span>
 
       <span className="blog-country">{news.country.toUpperCase()}</span>
+
       <h2>{story.headline}</h2>
+
+      {story.image && (
+        <Image src={story.image} alt="" width={300} height={200} />
+      )}
+
       {paragraphs.map((it, i) => (
         <h3 key={i}>{it}</h3>
       ))}

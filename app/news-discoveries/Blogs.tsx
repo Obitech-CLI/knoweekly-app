@@ -12,6 +12,7 @@ export type storyType = {
   description: string;
   source: string;
   source_url: string;
+  image: string;
 };
 
 export type newsType = {
@@ -63,9 +64,6 @@ export async function Blogs({
         <div className="today">
           <div>
             <h3>Latest news discoveries are being prepared</h3>
-
-            <ClipLoader color="var(--bg-txt)" />
-            <p>preparing news...</p>
           </div>
           <h2>
             Explore the latest published stories while we prepare recent
