@@ -86,8 +86,10 @@ main.blogs > fieldset {
   right: 0.8rem;
   color: #00539c;
   text-transform: capitalize;
+  padding: 0.3rem;
   box-shadow: none;
   box-shadow: var(--shadow);
+  font-size: 0.8rem;
 }
 
 .today > div {
@@ -159,7 +161,7 @@ main.blogs > fieldset {
   color: white;
   border: none;
   justify-content: center;
-  width: 50%;
+  width: 100%;
 }
 
 .blog > article > a:hover {
