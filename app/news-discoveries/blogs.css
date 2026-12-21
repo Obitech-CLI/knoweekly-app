@@ -86,9 +86,7 @@ main.blogs > fieldset {
   right: 0.8rem;
   color: #00539c;
   text-transform: capitalize;
-  padding: 0.3rem;
   box-shadow: none;
-  box-shadow: var(--shadow);
   font-size: 0.8rem;
 }
 
@@ -141,8 +139,8 @@ main.blogs > fieldset {
   align-items: center;
   box-shadow: var(--shadow);
   width: fit-content;
-  margin-left: 0.5rem;
   padding: 0.5rem;
+  margin: 0.5rem 1rem;
   gap: 0.2rem;
   border-radius: 10px;
   text-transform: capitalize;
@@ -161,7 +159,8 @@ main.blogs > fieldset {
   color: white;
   border: none;
   justify-content: center;
-  width: 100%;
+  width: 90%;
+  margin: auto;
 }
 
 .blog > article > a:hover {
