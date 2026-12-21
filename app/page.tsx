@@ -35,7 +35,15 @@ export default function Home() {
         <div>
           {Countries.map((c) => (
             <div key={c.id}>
-              <div>{c.flag}</div>
+              <div>
+                <Image
+                  src={c.mFlag}
+                  alt=""
+                  width={150}
+                  height={100}
+                  style={{ objectFit: "contain" }}
+                />
+              </div>
               <h4>{c.country}</h4>
             </div>
           ))}

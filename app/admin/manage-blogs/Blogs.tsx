@@ -31,12 +31,11 @@ export async function Blogs({
 }: {
   searchParams: Promise<{
     country?: string;
-    search?: string;
     selectedDate?: string;
   }>;
 }) {
-  const { country, search, selectedDate } = await searchParams;
-  const res: Type = await getBlogs(country, search, selectedDate);
+  const { country, selectedDate } = await searchParams;
+  const res: Type = await getBlogs(country, selectedDate);
 
   return (
     <div className="blogs">
@@ -73,11 +72,6 @@ export async function Blogs({
       ) : null}
       {res.news && (
         <>
-          {search && res.news.length ? (
-            <h3 className="match">
-              Found {res.news.length} match for search "{search}"
-            </h3>
-          ) : null}
           {res.news.length > 0 && (
             <>
               {res.news.map((news) => (

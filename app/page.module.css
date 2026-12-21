@@ -122,8 +122,8 @@ main.home {
 }
 
 .preferred_countries > div {
-  display: flex;
-  align-items: center;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
   overflow: auto;
   gap: 1rem;
   padding: 0.5rem;
@@ -137,9 +137,11 @@ main.home {
   text-transform: capitalize;
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 0.5rem;
   padding: 0.5rem;
   box-shadow: var(--shadow);
+  border-radius: 30px;
 }
 
 .preferred_countries > div > div > h4 {
