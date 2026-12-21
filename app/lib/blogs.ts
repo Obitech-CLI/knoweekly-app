@@ -2,11 +2,7 @@
 
 import { supabase } from "./supabase/supabase";
 
-export const getBlogs = async (
-  country?: string,
-  search?: string,
-  selectedDate?: string,
-) => {
+export const getBlogs = async (country?: string, selectedDate?: string) => {
   const today = new Date().toISOString().split("T")[0];
   const date = selectedDate || today;
 
@@ -14,9 +10,6 @@ export const getBlogs = async (
   yesterday.setDate(yesterday.getDate() - 1);
 
   const dateYesterday = yesterday.toLocaleDateString("en-CA");
-
-  console.log(today);
-  console.log(dateYesterday);
 
   try {
     if (!country) {
@@ -29,10 +22,6 @@ export const getBlogs = async (
       .gte("created_at", `${date}T00:00:00`)
       .lt("created_at", `${date}T23:59:59.999`)
       .order("created_at", { ascending: false });
-
-    if (search) {
-      query = query.ilike("headline", `%${search}%`);
-    }
 
     const { data, error } = await query;
 
@@ -52,10 +41,6 @@ export const getBlogs = async (
         .gte("created_at", `${dateYesterday}T00:00:00`)
         .lt("created_at", `${dateYesterday}T23:59:59.999`)
         .order("created_at", { ascending: false });
-
-      if (search) {
-        query = query.ilike("headline", `%${search}%`);
-      }
 
       const { data, error } = await query;
 

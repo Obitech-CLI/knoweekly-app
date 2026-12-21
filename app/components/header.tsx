@@ -25,42 +25,44 @@ export function Header() {
   return (
     <header>
       <div>
-        {pathname === "/news-discoveries" && (
-          <>
-            <button type="button" onClick={() => router.back()}>
-              <ChevronLeft size={35} />
-            </button>
-          </>
-        )}
-        {pathname === "/contact-us" ||
-        pathname === "/about-us" ||
-        pathname === "/disclaimer" ||
-        pathname === "/editorial-policy" ||
-        pathname === "/copyright-policy" ||
-        pathname === "/privacy-policy" ||
-        pathname === "/terms-service" ? (
-          <>
-            <button type="button" onClick={() => router.back()}>
-              <ChevronLeft size={35} />
-            </button>
-          </>
-        ) : null}
-        {pathname === "/admin/create-blogs" && (
-          <>
-            <button type="button" onClick={() => router.back()}>
-              <ChevronLeft size={35} />
-            </button>
-          </>
-        )}
-        {pathname === "/admin/manage-blogs" && (
-          <>
-            <button type="button" onClick={() => router.back()}>
-              <ChevronLeft size={35} />
-            </button>
-          </>
-        )}
+        <div>
+          {pathname === "/news-discoveries" && (
+            <>
+              <button type="button" onClick={() => router.back()}>
+                <ChevronLeft size={35} />
+              </button>
+            </>
+          )}
+          {pathname === "/contact-us" ||
+          pathname === "/about-us" ||
+          pathname === "/disclaimer" ||
+          pathname === "/editorial-policy" ||
+          pathname === "/copyright-policy" ||
+          pathname === "/privacy-policy" ||
+          pathname === "/terms-service" ? (
+            <>
+              <button type="button" onClick={() => router.back()}>
+                <ChevronLeft size={35} />
+              </button>
+            </>
+          ) : null}
+          {pathname === "/admin/create-blogs" && (
+            <>
+              <button type="button" onClick={() => router.back()}>
+                <ChevronLeft size={35} />
+              </button>
+            </>
+          )}
+          {pathname === "/admin/manage-blogs" && (
+            <>
+              <button type="button" onClick={() => router.back()}>
+                <ChevronLeft size={35} />
+              </button>
+            </>
+          )}
 
-        <Image alt="" src={Logo} height={100} width={180} onClick={goHome} />
+          <Image alt="" src={Logo} height={80} width={160} onClick={goHome} />
+        </div>
       </div>
       <AppTheme />
     </header>

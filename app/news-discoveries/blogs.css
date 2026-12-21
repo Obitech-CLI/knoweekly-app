@@ -9,9 +9,31 @@
 
 .blogs > .heading > div {
   display: flex;
+  flex-direction: column;
+  justify-content: center;
   align-items: center;
   margin: 1rem;
   gap: 1rem;
+  width: 100%;
+}
+
+.no-match {
+  text-align: center;
+  text-transform: capitalize;
+  height: 200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.search {
+  margin: 0 1rem -0.5rem;
+}
+
+.search > label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 main.blogs > .blogs {
@@ -22,16 +44,10 @@ main.blogs > fieldset {
   margin: 0 0.5rem;
 }
 
-.blogs > .heading {
-  border-radius: 20px;
-  margin: 0 0.5rem;
-  border: var(--border);
-  border-radius: 20px;
-}
-
-.blogs > .heading > div > div {
-  height: 45px;
-  width: 70px;
+.blogs > .heading > div > img {
+  height: 100px;
+  width: 150px;
+  object-fit: contain;
 }
 
 .blog {
@@ -43,16 +59,13 @@ main.blogs > fieldset {
 .blogs > .blog {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
-  padding: 0 0.5rem;
+  gap: 1rem;
 }
 
 .blogs > .blog > article {
   display: flex;
   flex-direction: column;
-  border-radius: 10px;
   padding: 0.5rem;
-  box-shadow: var(--shadow);
 }
 
 .match {
@@ -74,6 +87,7 @@ main.blogs > fieldset {
   color: #00539c;
   text-transform: capitalize;
   box-shadow: none;
+  box-shadow: var(--shadow);
 }
 
 .today > div {
@@ -101,11 +115,13 @@ main.blogs > fieldset {
 }
 
 .blog > article h2 {
-  padding: 0.4rem;
+  border-radius: 20px;
+  padding: 0.5rem;
+  box-shadow: var(--shadow);
 }
 
 .blog > article h3 {
-  padding: 0.5rem;
+  padding: 0.5rem 1rem;
   color: var(--des-color);
   font-size: 1.1rem;
 }
@@ -136,13 +152,14 @@ main.blogs > fieldset {
   display: flex;
   align-items: center;
   padding: 0.8rem 1.5rem;
-  border-radius: 10px;
+  border-radius: 30px;
   text-transform: capitalize;
   gap: 0.5rem;
   background-color: #00539c;
   color: white;
   border: none;
   justify-content: center;
+  width: 50%;
 }
 
 .blog > article > a:hover {

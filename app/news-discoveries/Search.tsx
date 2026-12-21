@@ -73,7 +73,7 @@ export function Search() {
         });
 
   return (
-    <fieldset style={{ margin: "0 1rem" }}>
+    <fieldset style={{ margin: "0 1rem", order: "-1" }}>
       <h2>{formattedDate}</h2>
 
       <label>
@@ -117,7 +117,7 @@ export function Search() {
         </button>
       </label>
 
-      <input
+      {/*<input
         type="search"
         value={search}
         onChange={(e) => setSearch(e.target.value)}
@@ -131,7 +131,7 @@ export function Search() {
 
       <button type="button" onClick={handleSearch}>
         <SearchIcon />
-      </button>
+      </button>*/}
     </fieldset>
   );
 }

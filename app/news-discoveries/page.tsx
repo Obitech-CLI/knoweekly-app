@@ -10,7 +10,6 @@ export default async function Page({
 }: {
   searchParams: Promise<{
     country?: string;
-    search?: string;
     selectedDate?: string;
   }>;
 }) {

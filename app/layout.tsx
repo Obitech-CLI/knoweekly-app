@@ -17,6 +17,7 @@ import {
 import { AppThemeProvider } from "./contexts/themeContext";
 import GoogleAnalytics from "./components/GoogleAnalytics";
 import NetworkListener from "./components/Network";
+import SearchProvider from "./contexts/searchContext";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -55,13 +56,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <AppThemeProvider>
           <SuccessModalProvider>
             <ErrorModalProvider>
-              <Header />
-              <GoogleAnalytics />
-              {children}
-              <NetworkListener />
-              <SuccessModal />
-              <ErrorModal />
-              <Footer />
+              <SearchProvider>
+                <Header />
+                <GoogleAnalytics />
+                {children}
+                <NetworkListener />
+                <SuccessModal />
+                <ErrorModal />
+                <Footer />
+              </SearchProvider>
             </ErrorModalProvider>
           </SuccessModalProvider>
         </AppThemeProvider>

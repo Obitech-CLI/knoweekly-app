@@ -5,6 +5,7 @@ import { RetryButton } from "../components/Retry";
 import { Countries } from "../components/Countries";
 import { ClipLoader } from "react-spinners";
 import { Search } from "./Search";
+import Image from "next/image";
 
 export type storyType = {
   id: number;
@@ -33,12 +34,11 @@ export async function Blogs({
 }: {
   searchParams: Promise<{
     country?: string;
-    search?: string;
     selectedDate?: string;
   }>;
 }) {
-  const { country, search, selectedDate } = await searchParams;
-  const res: Type = await getBlogs(country, search, selectedDate);
+  const { country, selectedDate } = await searchParams;
+  const res: Type = await getBlogs(country, selectedDate);
 
   return (
     <div className="blogs">
@@ -54,7 +54,15 @@ export async function Blogs({
         >
           {c.country === country && (
             <div>
-              <div>{c.country === country && c.flag}</div>
+              {c.country === country && (
+                <>
+                  {c.mFlag ? (
+                    <Image src={c.mFlag} alt="" />
+                  ) : (
+                    <div>{c.flag}</div>
+                  )}
+                </>
+              )}
               <h1>{c.country === country && c.country}</h1>
             </div>
           )}
@@ -73,18 +81,20 @@ export async function Blogs({
       ) : null}
       {res.news && (
         <>
-          {search && res.news.length ? (
-            <h3 className="match">
-              Found {res.news.length} match for search "{search}"
-            </h3>
-          ) : null}
           {res.news.length > 0 && (
             <>
               {res.news.map((news) => (
                 <div key={news.id} className="blog">
-                  {news.stories.map((story) => (
-                    <Blog key={story.id + news.id} story={story} news={news} />
-                  ))}
+                  <Blog key={news.id} stories={news.stories} news={news} />
+                  {/*news.stories.map((story) => (
+                    <>
+                      <Blog
+                        key={story.id + news.id}
+                        story={story}
+                        news={news}
+                      />
+                    </>
+                  ))*/}
                 </div>
               ))}
             </>
