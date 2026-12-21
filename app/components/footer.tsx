@@ -29,7 +29,7 @@ export function Footer() {
               <em>obitech</em>
             </span>
 
-            <Image alt="" src={ObitechLogo} width={85} height={85} />
+            <Image alt="" src={ObitechLogo} width={65} height={65} />
           </div>
         </>
       )}

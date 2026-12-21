@@ -66,6 +66,7 @@ main.blogs > fieldset {
   display: flex;
   flex-direction: column;
   padding: 0.5rem;
+  position: relative;
 }
 
 .match {
@@ -84,6 +85,7 @@ main.blogs > fieldset {
 .blog .blog-country {
   position: absolute;
   right: 0.8rem;
+  top: 1rem;
   color: #00539c;
   text-transform: capitalize;
   box-shadow: none;

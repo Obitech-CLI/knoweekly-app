@@ -29,12 +29,12 @@ header {
 }
 
 .sponsor span em {
-  font-size: 2rem;
+  font-size: 1.8rem;
   text-transform: capitalize;
 }
 
 footer {
-  padding: 1rem;
+  padding: 0.5rem;
   background-color: var(--header);
   color: var(--bg-txt);
   grid-column: span 2;
@@ -63,6 +63,7 @@ footer {
   justify-content: center;
   gap: 1rem;
   border-radius: 10px;
+  text-transform: capitalize;
 }
 
 .footer > .sponsor > img {
@@ -70,7 +71,10 @@ footer {
 }
 
 footer > p {
-  color: var(--bg-txt);
+  color: black;
+  background-color: whitesmoke;
+  padding: 1rem;
+  border-radius: 10px;
 }
 
 header > button {
