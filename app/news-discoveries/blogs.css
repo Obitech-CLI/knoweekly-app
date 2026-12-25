@@ -80,10 +80,8 @@ main.blogs > fieldset {
 
 .blogs > .blog > article > div > span {
   color: lightskyblue;
-  box-shadow: var(--shadow);
   width: fit-content;
-  padding: 0.4rem 1rem;
-  border-radius: 10px;
+  margin-left: -0.5rem;
   text-transform: capitalize;
 }
 
