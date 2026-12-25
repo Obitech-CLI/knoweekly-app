@@ -12,7 +12,7 @@
   --shadow: 0px 0px 3px black;
   --border: 1.5px solid black;
   --des-color: rgba(0, 0, 0, 0.8);
-  --c-color: var(rgb(11, 57, 71));
+  --c-color: rgb(11, 57, 71);
   --header: whitesmoke;
 }
 
