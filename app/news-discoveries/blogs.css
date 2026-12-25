@@ -53,7 +53,7 @@ main.blogs > fieldset {
 .blog {
   display: flex;
   flex-direction: column;
-  gap: 6rem;
+  gap: 4rem;
 }
 
 .blogs > .blog {
@@ -67,6 +67,7 @@ main.blogs > fieldset {
   flex-direction: column;
   padding: 0.5rem;
   position: relative;
+  margin-bottom: 3rem;
 }
 
 .blogs > .blog > article > div {
