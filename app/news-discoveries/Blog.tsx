@@ -116,10 +116,10 @@ export function Blog({ news, stories }: Props) {
             </div>
           )}
 
-          <p>
-            <strong>source: </strong>
-            {story.source}
-          </p>
+          <div className="source">
+            <span>source</span>
+            <p>{story.source}</p>
+          </div>
           <Link href={story.source_url}>
             read full story <ExternalLink />
           </Link>

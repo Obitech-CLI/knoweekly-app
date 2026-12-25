@@ -84,6 +84,19 @@ main.blogs > fieldset {
   text-transform: capitalize;
   font-size: 1rem;
   text-shadow: 0px 0px 0.5px black;
+  font-weight: bolder;
+}
+
+.blog article .source {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.blog article .source > p {
+  text-align: center;
+  font-weight: bold;
 }
 
 .match {
@@ -144,6 +157,7 @@ main.blogs > fieldset {
   color: var(--des-color);
   font-size: 1.1rem;
   padding: 0.5rem 1rem;
+  font-weight: bold;
 }
 
 .blog > article h3::first-letter {
