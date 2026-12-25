@@ -83,6 +83,7 @@ main.blogs > fieldset {
   width: fit-content;
   margin-left: -0.5rem;
   text-transform: capitalize;
+  font-size: 1.2rem;
 }
 
 .match {
