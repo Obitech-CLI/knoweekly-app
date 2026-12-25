@@ -29,7 +29,7 @@ export const Countries = [
   { id: "2", country: "united kingdom", flag: <Flag.GB />, mFlag: gb },
   { id: "3", country: "australia", flag: <Flag.AU />, mFlag: au },
   { id: "4", country: "canada", flag: <Flag.CA />, mFlag: ca },
-  { id: "5", country: "germany", flag: <Flag.DE />, mFlag: de },
+  /* { id: "5", country: "germany", flag: <Flag.DE />, mFlag: de },
   { id: "6", country: "france", flag: <Flag.FR />, mFlag: fr },
   { id: "7", country: "china", flag: <Flag.CN />, mFlag: cn },
   { id: "8", country: "india", flag: <Flag.IN />, mFlag: ind },
@@ -48,5 +48,5 @@ export const Countries = [
   { id: "21", country: "columbia", flag: <Flag.CO />, mFlag: co },
   { id: "22", country: "argentina", flag: <Flag.AR />, mFlag: ar },
   { id: "23", country: "egypt", flag: <Flag.EG />, mFlag: eg },
-  { id: "24", country: "nigeria", flag: <Flag.NG />, mFlag: ng },
+  { id: "24", country: "nigeria", flag: <Flag.NG />, mFlag: ng },*/
 ];
