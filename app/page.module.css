@@ -123,7 +123,7 @@ main.home {
 
 .preferred_countries > div {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+  grid-template-columns: 1fr 1fr;
   overflow: auto;
   gap: 1rem;
   padding: 0.5rem;
@@ -133,7 +133,7 @@ main.home {
 
 .preferred_countries > div > div {
   height: fit-content;
-  min-width: 200px;
+  min-width: 250px;
   text-transform: capitalize;
   display: flex;
   flex-direction: column;
