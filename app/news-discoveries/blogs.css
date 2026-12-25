@@ -69,6 +69,24 @@ main.blogs > fieldset {
   position: relative;
 }
 
+.blogs > .blog > article > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border-radius: 10px;
+  padding: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.blogs > .blog > article > div > span {
+  color: lightskyblue;
+  box-shadow: var(--shadow);
+  width: fit-content;
+  padding: 0.4rem 1rem;
+  border-radius: 10px;
+  text-transform: capitalize;
+}
+
 .match {
   text-align: center;
   padding: 1rem 2rem;
@@ -114,6 +132,7 @@ main.blogs > fieldset {
   object-fit: cover;
   border-radius: 10px;
   background-color: rgb(77, 74, 74);
+  margin-top: 0.5rem;
 }
 
 .blog > article h2 {
@@ -123,7 +142,6 @@ main.blogs > fieldset {
 }
 
 .blog > article h3 {
-  padding: 0.5rem 1rem;
   color: var(--des-color);
   font-size: 1.1rem;
 }
@@ -136,9 +154,16 @@ main.blogs > fieldset {
   margin: 0 1rem;
 }
 
+.blog > article ul {
+  list-style-position: inside;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
 .blog > article > p {
   display: flex;
-  align-items: center;
+  align-items: start;
   box-shadow: var(--shadow);
   width: fit-content;
   padding: 0.5rem;
