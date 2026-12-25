@@ -59,8 +59,7 @@ export const EditBlog = async (prevData: any, formData: FormData) => {
   const newsId = formData.get("newsid") as string;
   const id = formData.get("id") as string;
   const country = formData.get("country") as string;
-
-  console.log(Number(id) - 1);
+  const affected = formData.get("affected") as string;
 
   const admin = await Admin();
 
@@ -82,11 +81,15 @@ export const EditBlog = async (prevData: any, formData: FormData) => {
 
     const updatedStory = {
       id,
-      image: data.stories[Number(id) - 1].image,
       headline: (formData.get("headline") as string).trim(),
-      description: (formData.get("description") as string).trim(),
+      what_happened: (formData.get("what-happened") as string).trim(),
+      context: (formData.get("context") as string).trim(),
+      why_it_matters: (formData.get("matters") as string).trim(),
+      who_is_affected: affected.split(". "),
+      what_next: (formData.get("what-next") as string).trim(),
       source: (formData.get("source") as string).trim(),
       source_url: (formData.get("source-link") as string).trim(),
+      image: data.stories[Number(id) - 1].image,
     };
 
     console.log(JSON.stringify(updatedStory));

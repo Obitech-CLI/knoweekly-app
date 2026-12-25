@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { ExternalLink, SearchIcon } from "lucide-react";
-import { newsType, storyType } from "./Blogs";
+import { newsType } from "./Blogs";
 import Image from "next/image";
 import { useState } from "react";
 import { useSearch } from "../contexts/searchContext";
+import { storyType } from "../types/type";
 
 type Props = {
   stories: storyType[];
@@ -54,13 +55,66 @@ export function Blog({ news, stories }: Props) {
             <Image src={story.image} alt="" width={300} height={200} />
           )}
 
-          {story.description
-            .split(". ")
-            .map((i) => i.trim())
-            .filter(Boolean)
-            .map((item, index) => (
-              <h3 key={index}>{item}</h3>
-            ))}
+          <div className="what-happened">
+            <span>what happened?</span>
+            {story.what_happened
+              .split(". ")
+              .map((i) => i.trim())
+              .filter(Boolean)
+              .map((item, index) => (
+                <h3 key={index}>{item}</h3>
+              ))}
+          </div>
+
+          {story.context && (
+            <div className="context">
+              <span>background / context</span>
+              {story.context
+                .split(". ")
+                .map((i) => i.trim())
+                .filter(Boolean)
+                .map((item, index) => (
+                  <h3 key={index}>{item}</h3>
+                ))}
+            </div>
+          )}
+
+          {story.why_it_matters && (
+            <div className="matters">
+              <span>why it matters?</span>
+              {story.why_it_matters
+                .split(". ")
+                .map((i) => i.trim())
+                .filter(Boolean)
+                .map((item, index) => (
+                  <h3 key={index}>{item}</h3>
+                ))}
+            </div>
+          )}
+
+          {story.who_is_affected?.length > 0 && (
+            <div>
+              <span>who is affected?</span>
+              <ul>
+                {story.who_is_affected.map((w, i) => (
+                  <li key={i}>{w}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {story.what_next && (
+            <div className="what-next">
+              <span>what next?</span>
+              {story.what_next
+                .split(". ")
+                .map((i) => i.trim())
+                .filter(Boolean)
+                .map((item, index) => (
+                  <h3 key={index}>{item}</h3>
+                ))}
+            </div>
+          )}
 
           <p>
             <strong>source: </strong>

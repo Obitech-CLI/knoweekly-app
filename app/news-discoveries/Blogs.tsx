@@ -3,18 +3,9 @@ import { Blog } from "./Blog";
 import "./blogs.css";
 import { RetryButton } from "../components/Retry";
 import { Countries } from "../components/Countries";
-import { ClipLoader } from "react-spinners";
 import { Search } from "./Search";
 import Image from "next/image";
-
-export type storyType = {
-  id: number;
-  headline: string;
-  description: string;
-  source: string;
-  source_url: string;
-  image: string;
-};
+import { storyType } from "../types/type";
 
 export type newsType = {
   id: number;
@@ -86,15 +77,6 @@ export async function Blogs({
               {res.news.map((news) => (
                 <div key={news.id} className="blog">
                   <Blog key={news.id} stories={news.stories} news={news} />
-                  {/*news.stories.map((story) => (
-                    <>
-                      <Blog
-                        key={story.id + news.id}
-                        story={story}
-                        news={news}
-                      />
-                    </>
-                  ))*/}
                 </div>
               ))}
             </>
