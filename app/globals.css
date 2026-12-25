@@ -12,6 +12,7 @@
   --shadow: 0px 0px 3px black;
   --border: 1.5px solid black;
   --des-color: rgba(0, 0, 0, 0.8);
+  --c-color: var(rgb(11, 57, 71));
   --header: whitesmoke;
 }
 
@@ -20,6 +21,7 @@
   --bg-txt: white;
   --sk-bg: rgba(225, 225, 225, 0.5);
   --shadow: 0px 0px 3px white;
+  --c-color: rgb(10, 115, 147);
   --border: 1.5px solid white;
   --des-color: rgba(225, 225, 225, 0.8);
   --header: black;

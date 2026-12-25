@@ -79,7 +79,7 @@ main.blogs > fieldset {
 }
 
 .blogs > .blog > article > div > span {
-  color: lightskyblue;
+  color: var(--c-color);
   width: fit-content;
   text-transform: capitalize;
   font-size: 1rem;
