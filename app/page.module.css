@@ -11,6 +11,11 @@ main.home {
 .Hero > h1 {
   margin: 0 1rem 1rem;
   border-radius: 5px;
+  text-transform: lowercase;
+}
+
+.Hero > h1::first-letter {
+  text-transform: uppercase;
 }
 
 .Hero {
@@ -45,6 +50,9 @@ main.home {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  box-shadow: var(--shadow);
+  padding: 1rem;
+  border-radius: 20px;
 }
 
 .why {
@@ -72,8 +80,31 @@ main.home {
   margin: 0 1rem;
 }
 
+.why > h4 {
+  box-shadow: var(--shadow);
+  padding: 1rem;
+  border-radius: 20px;
+  text-align: center;
+  width: fit-content;
+  align-self: center;
+}
+
+.why > h3 {
+  box-shadow: var(--shadow);
+  padding: 1rem;
+  border-radius: 20px;
+  text-align: center;
+  width: fit-content;
+  align-self: center;
+}
+
+.why > h2 {
+  text-align: center;
+}
+
 .why > div > div > h3 {
   margin-left: 2rem;
+  text-transform: capitalize;
 }
 
 .why > div > div > p {
@@ -101,17 +132,18 @@ main.home {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  text-align: center;
 }
 
 .cta {
-  margin: 2rem 1rem;
+  margin: 1rem;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  box-shadow: var(--shadow);
   padding: 1rem;
   border-left: 5px solid #00539c;
-  border-radius: 0 10px 10px 0;
+  border-right: 5px solid #00539c;
+  border-radius: 50px;
 }
 
 .preferred_countries {
@@ -119,6 +151,7 @@ main.home {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  text-align: center;
 }
 
 .preferred_countries > div {
@@ -146,6 +179,10 @@ main.home {
 
 .preferred_countries > div > div > h4 {
   border-radius: 10px;
+}
+
+.preferred_countries > h3 {
+  padding: 0.5rem 2.5rem;
 }
 
 @media screen and (min-width: 550px) {

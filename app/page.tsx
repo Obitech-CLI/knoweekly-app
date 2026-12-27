@@ -15,8 +15,8 @@ export default function Home() {
         </Suspense>
       </div>
       <div className={styles.Hero}>
-        <h1>Stay Informed, around the world. One Week at a Time</h1>
-        <button type="button">Explore This Week</button>
+        <h1>Stay informed around the world, one week at a time</h1>
+        {/*<button type="button">Explore This Week</button>*/}
         <Image alt="" src={hero} height={300} width={900} loading="eager" />
       </div>
       <div className={styles.discover}>
@@ -51,9 +51,9 @@ export default function Home() {
       </div>
       <div className={styles.why}>
         <h2>why knoweekly?</h2>
-        <h3>more discovery. less searching.</h3>
+        <h3>More discovery. Less searching.</h3>
         <h4>
-          knoweekly helps you discover important stories without having to visit
+          Knoweekly helps you discover important stories without having to visit
           multiple websites to find what's happening.
         </h4>
         <div>
@@ -95,7 +95,9 @@ export default function Home() {
         </div>
       </div>
       <div className={styles.about}>
-        <h2>The world moves fast. Stay in the know.</h2>
+        <h2>
+          The world moves fast,<br></br>Stay in the know
+        </h2>
         <h3>
           Knoweekly is a news discovery platform designed to help you find
           interesting stories, follow important developments, and stay connected
