@@ -59,7 +59,7 @@ export function Blog({ news, stories, today }: Props) {
           <h2>{story.headline}</h2>
 
           {story.image && (
-            <Image src={story.image} alt="" width={300} height={200} />
+            <Image src={story.image} alt="" width={300} height={230} />
           )}
 
           {story.what_happened && (
@@ -260,7 +260,7 @@ export function Blog({ news, stories, today }: Props) {
           )}
 
           <div className="source">
-            <span style={{ padding: "0", border: "none" }}>source</span>
+            <span>source</span>
             <p>{story.source}</p>
           </div>
           <Link href={story.source_url}>
