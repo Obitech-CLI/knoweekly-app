@@ -260,7 +260,7 @@ export function Blog({ news, stories, today }: Props) {
           )}
 
           <div className="source">
-            <span>source</span>
+            <span style={{ padding: "0", border: "none" }}>source</span>
             <p>{story.source}</p>
           </div>
           <Link href={story.source_url}>
