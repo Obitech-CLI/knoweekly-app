@@ -32,7 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "daily",
       priority: 0.9,
     },
-    {
+    /*{
       url: "https://knoweekly.world/news-discoveries?country=china",
       changeFrequency: "daily",
       priority: 0.9,
@@ -131,7 +131,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: "https://knoweekly.world/news-discoveries?country=nigeria",
       changeFrequency: "daily",
       priority: 0.9,
-    },
+    },*/
     {
       url: "https://knoweekly.world/about-us",
       changeFrequency: "monthly",

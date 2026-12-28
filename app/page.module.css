@@ -141,9 +141,11 @@ main.home {
   flex-direction: column;
   gap: 0.5rem;
   padding: 1rem;
-  border-left: 5px solid #00539c;
-  border-right: 5px solid #00539c;
-  border-radius: 50px;
+  border-left: 10px solid #00539c;
+  border-right: 10px solid #00539c;
+  border-top: 2px solid #00539c;
+  border-bottom: 2px solid #00539c;
+  border-radius: 20px;
 }
 
 .preferred_countries {

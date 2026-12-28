@@ -11,11 +11,63 @@ export const getBlogs = async (country?: string, selectedDate?: string) => {
 
   const dateYesterday = yesterday.toLocaleDateString("en-CA");
 
+  console.log(selectedDate, today);
+
   try {
     if (!country) {
       return { error: "select a country" };
     }
+
+    if (selectedDate) {
+      let query = supabase
+        .from("blogs")
+        .select("*")
+        .eq("country", country)
+        .gte("created_at", `${date}T00:00:00`)
+        .lt("created_at", `${date}T23:59:59.999`)
+        .order("created_at", { ascending: false });
+
+      const { data, error } = await query;
+
+      if (error) {
+        return {
+          error: `failed to discover news for 
+        ${country}. check your internet connection and try again`,
+          today: false,
+        };
+      }
+
+      if (data.length === 0) {
+        return {
+          error: `no news discoveries found for ${country} on ${selectedDate}`,
+          today: false,
+        };
+      }
+
+      return {
+        news: data,
+        today: false,
+      };
+    }
+
     let query = supabase
+      .from("blogs")
+      .select("*")
+      .eq("country", country)
+      .order("created_at", { ascending: false });
+
+    const { data, error } = await query;
+
+    if (error) {
+      return {
+        error: `failed to discover news for 
+        ${country}. check your internet connection and try again`,
+        today: true,
+      };
+    }
+
+    return { news: data, today: true };
+    /*let query = supabase
       .from("blogs")
       .select("*")
       .eq("country", country)
@@ -65,7 +117,7 @@ export const getBlogs = async (country?: string, selectedDate?: string) => {
       };
     }
 
-    return { news: data, today: true };
+    return { news: data, today: true };*/
   } catch (err) {
     console.error(err);
     return { error: "server error" };

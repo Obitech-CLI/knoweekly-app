@@ -1,20 +1,27 @@
 "use client";
 
 import Link from "next/link";
-import { ExternalLink, SearchIcon } from "lucide-react";
+import { ChevronDown, ChevronUp, ExternalLink, SearchIcon } from "lucide-react";
 import { newsType } from "./Blogs";
 import Image from "next/image";
-import { useState } from "react";
 import { useSearch } from "../contexts/searchContext";
 import { storyType } from "../types/type";
+import { useState } from "react";
 
 type Props = {
   stories: storyType[];
   news: newsType;
+  today?: boolean;
 };
 
-export function Blog({ news, stories }: Props) {
+export function Blog({ news, stories, today }: Props) {
   const { search, setSearch } = useSearch();
+
+  const [showContext, setShowContext] = useState(false);
+  const [showMatters, setShowMatters] = useState(false);
+  const [showHappened, setShowHappened] = useState(false);
+  const [showNext, setShowNext] = useState(false);
+  const [showAffected, setShowAffected] = useState(false);
 
   const filteredStories = stories.filter((story) =>
     story.headline.toLowerCase().includes(search.toLowerCase()),
@@ -55,64 +62,200 @@ export function Blog({ news, stories }: Props) {
             <Image src={story.image} alt="" width={300} height={200} />
           )}
 
-          <div className="what-happened">
-            <span>what happened?</span>
-            {story.what_happened
-              .split(". ")
-              .map((i) => i.trim())
-              .filter(Boolean)
-              .map((item, index) => (
-                <h3 key={index}>{item}</h3>
-              ))}
-          </div>
+          {story.what_happened && (
+            <div>
+              <span
+                onClick={() => {
+                  if (today) {
+                    setShowHappened(!showHappened);
+                  }
+                }}
+                className={today ? "todayShow" : ""}
+              >
+                what happened?
+                {today && <>{showHappened ? <ChevronDown /> : <ChevronUp />}</>}
+              </span>
+              {showHappened && today ? (
+                <>
+                  {story.what_happened
+                    .split(". ")
+                    .map((i) => i.trim())
+                    .filter(Boolean)
+                    .map((item, index) => (
+                      <h3 key={index}>{item}</h3>
+                    ))}
+                </>
+              ) : (
+                <>
+                  {!today && (
+                    <>
+                      {story.what_happened
+                        .split(". ")
+                        .map((i) => i.trim())
+                        .filter(Boolean)
+                        .map((item, index) => (
+                          <h3 key={index}>{item}</h3>
+                        ))}
+                    </>
+                  )}
+                </>
+              )}
+            </div>
+          )}
 
           {story.context && (
-            <div className="context">
-              <span>background / context</span>
-              {story.context
-                .split(". ")
-                .map((i) => i.trim())
-                .filter(Boolean)
-                .map((item, index) => (
-                  <h3 key={index}>{item}</h3>
-                ))}
+            <div>
+              <span
+                onClick={() => {
+                  if (today) {
+                    setShowContext(!showContext);
+                  }
+                }}
+                className={today ? "todayShow" : ""}
+              >
+                background / context
+                {today && <>{showContext ? <ChevronDown /> : <ChevronUp />}</>}
+              </span>
+              {showContext && today ? (
+                <>
+                  {story.context
+                    .split(". ")
+                    .map((i) => i.trim())
+                    .filter(Boolean)
+                    .map((item, index) => (
+                      <h3 key={index}>{item}</h3>
+                    ))}
+                </>
+              ) : (
+                <>
+                  {!today && (
+                    <>
+                      {story.context
+                        .split(". ")
+                        .map((i) => i.trim())
+                        .filter(Boolean)
+                        .map((item, index) => (
+                          <h3 key={index}>{item}</h3>
+                        ))}
+                    </>
+                  )}
+                </>
+              )}
             </div>
           )}
 
           {story.why_it_matters && (
-            <div className="matters">
-              <span>why it matters?</span>
-              {story.why_it_matters
-                .split(". ")
-                .map((i) => i.trim())
-                .filter(Boolean)
-                .map((item, index) => (
-                  <h3 key={index}>{item}</h3>
-                ))}
+            <div className="context">
+              <span
+                onClick={() => {
+                  if (today) {
+                    setShowMatters(!showMatters);
+                  }
+                }}
+                className={today ? "todayShow" : ""}
+              >
+                why it matters?
+                {today && <>{showMatters ? <ChevronDown /> : <ChevronUp />}</>}
+              </span>
+              {showMatters && today ? (
+                <>
+                  {story.why_it_matters
+                    .split(". ")
+                    .map((i) => i.trim())
+                    .filter(Boolean)
+                    .map((item, index) => (
+                      <h3 key={index}>{item}</h3>
+                    ))}
+                </>
+              ) : (
+                <>
+                  {!today && (
+                    <>
+                      {story.why_it_matters
+                        .split(". ")
+                        .map((i) => i.trim())
+                        .filter(Boolean)
+                        .map((item, index) => (
+                          <h3 key={index}>{item}</h3>
+                        ))}
+                    </>
+                  )}
+                </>
+              )}
             </div>
           )}
 
           {story.who_is_affected?.length > 0 && (
             <div>
-              <span>who is affected?</span>
-              <ul>
-                {story.who_is_affected.map((w, i) => (
-                  <li key={i}>{w}</li>
-                ))}
-              </ul>
+              <span
+                onClick={() => {
+                  if (today) {
+                    setShowAffected(!showAffected);
+                  }
+                }}
+                className={today ? "todayShow" : ""}
+              >
+                who is affected?
+                {today && <>{showAffected ? <ChevronDown /> : <ChevronUp />}</>}
+              </span>
+              {showAffected && today ? (
+                <ul>
+                  {story.who_is_affected.map((w, i) => (
+                    <li key={i}>{w}</li>
+                  ))}
+                </ul>
+              ) : (
+                <>
+                  {!today && (
+                    <ul>
+                      {story.who_is_affected.map((w, i) => (
+                        <li key={i}>{w}</li>
+                      ))}
+                    </ul>
+                  )}
+                </>
+              )}
             </div>
           )}
 
           {story.what_next && (
-            <div className="what-next">
-              <span>what next?</span>
-              {story.what_next
-                .split(". ")
-                .map((i) => i.trim())
-                .filter(Boolean)
-                .map((item, index) => (
-                  <h3 key={index}>{item}</h3>
-                ))}
+            <div>
+              <span
+                onClick={() => {
+                  if (today) {
+                    setShowNext(!showNext);
+                  }
+                }}
+                className={today ? "todayShow" : ""}
+              >
+                what next?
+                {today && <>{showNext ? <ChevronDown /> : <ChevronUp />}</>}
+              </span>
+              {showNext && today ? (
+                <>
+                  {story.what_next
+                    .split(". ")
+                    .map((i) => i.trim())
+                    .filter(Boolean)
+                    .map((item, index) => (
+                      <h3 key={index}>{item}</h3>
+                    ))}
+                </>
+              ) : (
+                <>
+                  {!today && (
+                    <>
+                      {story.what_next
+                        .split(". ")
+                        .map((i) => i.trim())
+                        .filter(Boolean)
+                        .map((item, index) => (
+                          <h3 key={index}>{item}</h3>
+                        ))}
+                    </>
+                  )}
+                </>
+              )}
             </div>
           )}
 

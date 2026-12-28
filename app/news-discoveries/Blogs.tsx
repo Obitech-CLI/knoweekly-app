@@ -59,7 +59,7 @@ export async function Blogs({
           )}
         </div>
       ))}
-      {!res.today && country ? (
+      {res.today && country ? (
         <div className="today">
           <div>
             <h3>Latest news discoveries are being prepared</h3>
@@ -76,7 +76,12 @@ export async function Blogs({
             <>
               {res.news.map((news) => (
                 <div key={news.id} className="blog">
-                  <Blog key={news.id} stories={news.stories} news={news} />
+                  <Blog
+                    key={news.id}
+                    stories={news.stories}
+                    news={news}
+                    today={res?.today}
+                  />
                 </div>
               ))}
             </>

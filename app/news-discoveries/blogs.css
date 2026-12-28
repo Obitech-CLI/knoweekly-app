@@ -86,6 +86,15 @@ main.blogs > fieldset {
   font-size: 1rem;
   text-shadow: 0px 0px 0.5px black;
   font-weight: bolder;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.blogs > .blog > article > div > span {
+  border: var(--border);
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
 }
 
 .blog article .source {
@@ -143,7 +152,7 @@ main.blogs > fieldset {
   width: 100%;
   height: 250px;
   object-fit: cover;
-  border-radius: 10px;
+  border-radius: 30px;
   background-color: rgb(77, 74, 74);
   margin-top: 0.5rem;
 }
@@ -157,8 +166,11 @@ main.blogs > fieldset {
 .blog > article h3 {
   color: var(--des-color);
   font-size: 1.1rem;
-  padding: 0.5rem 1rem;
+  padding: 0.5rem;
+  margin: 0 1rem;
   font-weight: bold;
+  box-shadow: var(--shadow);
+  border-radius: 10px;
 }
 
 .blog > article h3::first-letter {
